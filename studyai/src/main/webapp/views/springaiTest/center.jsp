@@ -4,10 +4,13 @@
 <script>
     // 캘린더 및 플래너 로직 통합 관리
     let ai2center = {
-        calendar: null, // 캘린더 인스턴스를 저장할 변수
+        calendar: null, // 캘린더 인스턴스
+
         init: function() {
             this.display();
         },
+
+        // 캘린더 UI 초기화
         display: function() {
             let calendarEl = document.getElementById('calendar');
             this.calendar = new FullCalendar.Calendar(calendarEl, {
@@ -15,55 +18,48 @@
                 initialView: 'dayGridMonth',
                 editable: true,
                 selectable: true,
+                // eventSources를 사용하여 이벤트 소스를 명확하게 관리합니다.
                 eventSources: [
-                    { url: '/api/events', color: '#3788d8', textColor: 'white' },
-                    { url: '/api/study-plans', color: '#28a745', textColor: 'white' }
+                    {
+                        url: '/api/events',
+                        color: '#3788d8', // 일반 일정은 파란색
+                        textColor: 'white',
+                        // CalendarEvent를 클릭하면 새로운 URL인 /calendar-detail 로 이동하도록 수정합니다.
+                        eventDataTransform: function(event) {
+                            return {
+                                ...event,
+                                url: '/springaiTest/calendar-detail?id=' + event.id + '&title=' + encodeURIComponent(event.title)
+                            };
+                        }
+                    },
+                    {
+                        url: '/api/study-plans',
+                        color: '#28a745', // 스터디 계획은 초록색
+                        textColor: 'white',
+                        // 서버에서 받은 데이터에 클릭 시 이동할 URL을 추가합니다.
+                        eventDataTransform: function(plan) {
+                            return {
+                                ...plan,
+                                url: '/springaiTest/memo?id=' + plan.id + '&title=' + encodeURIComponent(plan.title)
+                            };
+                        }
+                    }
                 ],
                 select: function(info) {
                     let title = prompt('일정 제목을 입력하세요:');
                     if (title) {
+                        const newEvent = { title: title, start: info.startStr, end: info.endStr };
                         $.ajax({
                             url: '/api/events',
                             type: 'POST',
                             contentType: 'application/json',
-                            data: JSON.stringify({ title: title, start: info.startStr, end: info.endStr }),
-                            success: () => this.calendar.refetchEvents()
-                        });
-                    }
-                }.bind(this),
-                eventClick: function(info) {
-                    // 1. 이벤트 타입에 따라 올바른 API 경로를 동적으로 설정
-                    const eventType = info.event.extendedProps.type;
-                    const baseUrl = (eventType === 'plan') ? '/api/study-plans/' : '/api/events/';
-                    const apiUrl = baseUrl + info.event.id;
-
-                    // 2. 삭제 로직 (공통)
-                    if (confirm("'" + info.event.title + "' 일정을 삭제하시겠습니까?")) {
-                        $.ajax({
-                            url: apiUrl,
-                            type: 'DELETE',
+                            data: JSON.stringify(newEvent),
                             success: () => {
-                                alert('일정이 삭제되었습니다.');
+                                // 성공 시, 모든 이벤트 소스를 다시 불러와 캘린더를 갱신합니다.
                                 this.calendar.refetchEvents();
                             },
-                            error: () => alert('삭제 중 오류가 발생했습니다.')
+                            error: () => alert('일정 추가 중 오류가 발생했습니다.')
                         });
-                    } else {
-                        // 3. 수정 로직 (공통)
-                        let newTitle = prompt("새로운 일정 제목을 입력하세요:", info.event.title);
-                        if (newTitle && newTitle !== info.event.title) {
-                            $.ajax({
-                                url: apiUrl,
-                                type: 'PUT',
-                                contentType: 'application/json',
-                                data: JSON.stringify({ title: newTitle, start: info.event.startStr, end: info.event.endStr }),
-                                success: () => {
-                                    alert('일정이 수정되었습니다.');
-                                    this.calendar.refetchEvents();
-                                },
-                                error: () => alert('수정 중 오류가 발생했습니다.')
-                            });
-                        }
                     }
                 }.bind(this)
             });
@@ -73,7 +69,12 @@
 
     // 페이지 로드 시 실행
     $(() => {
+        // AJAX GET 요청에 대한 브라우저 캐시를 비활성화합니다.
+        // FullCalendar가 이벤트를 다시 가져올 때 항상 서버에서 최신 데이터를 받도록 보장합니다.
+        $.ajaxSetup({ cache: false });
+
         ai2center.init();
+        
         $('#generate-plan-btn').click(() => {
             const prompt = $('#study-prompt').val();
             if (!prompt) {
@@ -86,11 +87,10 @@
                 type: 'POST',
                 contentType: 'text/plain; charset=utf-8',
                 data: prompt,
-                success: (response) => {
-                    alert(response);
-                    if (ai2center.calendar) {
-                        ai2center.calendar.refetchEvents();
-                    }
+                success: () => {
+                    alert("스터디 계획이 생성되었습니다.");
+                    // AI 계획 생성 성공 시, 모든 이벤트 소스를 다시 불러와 캘린더를 갱신합니다.
+                    ai2center.calendar.refetchEvents();
                 },
                 error: () => alert('계획 생성 중 오류가 발생했습니다. AI 서비스 상태 또는 서버 로그를 확인해주세요.'),
                 complete: () => $('#generate-plan-btn').text('계획 생성').prop('disabled', false)
@@ -135,7 +135,3 @@
     </div>
 </div>
 </div>
-
-
-
-

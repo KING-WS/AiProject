@@ -31,11 +31,47 @@ public class AiServiceBeanOutputConverter {
         당신은 전문 스터디 플래너입니다.
         사용자의 요청에 따라 일일 학습 계획을 생성하세요.
         출력은 반드시 객체의 JSON 배열이어야 합니다. 각 객체는 "title", "start", "end" 필드를 가져야 합니다.
+        추가적으로 각 학습 계획 객체는 "timeBlocks"라는 필드를 포함해야 합니다.
+        "timeBlocks"는 해당 학습 계획의 상세 시간표를 나타내는 객체들의 배열입니다.
+        각 "timeBlocks" 객체는 "timeRange", "activity", "goal" 필드를 가져야 합니다.
         "start"와 "end" 날짜 형식은 'YYYY-MM-DD'여야 합니다.
         오늘부터 시작하는 계획을 생성하세요. 오늘은 %s 입니다.
         JSON이 유효하고 형식이 올바른지 확인하세요.
         예를 들어, 사용자가 3일 계획을 원하면 배열에 3개의 JSON 객체를 제공해야 합니다.
         하루짜리 작업의 경우 'end' 날짜는 'start' 날짜와 동일해야 합니다.
+
+        다음은 출력 JSON 형식의 예시입니다:
+        [
+          {
+            "title": "국어 공부",
+            "start": "2024-05-13",
+            "end": "2024-05-13",
+            "timeBlocks": [
+              {
+                "timeRange": "09:00~10:00",
+                "activity": "현대시 분석",
+                "goal": "시적 화자의 정서 이해"
+              },
+              {
+                "timeRange": "10:00~11:30",
+                "activity": "문법 개념 정리",
+                "goal": "품사 분류 완벽 숙지"
+              }
+            ]
+          },
+          {
+            "title": "수학 공부",
+            "start": "2024-05-14",
+            "end": "2024-05-14",
+            "timeBlocks": [
+              {
+                "timeRange": "14:00~16:00",
+                "activity": "미적분 문제 풀이",
+                "goal": "오답률 높은 유형 정복"
+              }
+            ]
+          }
+        ]
         """;
 
     List<StudyPlan> studyPlanList = chatClient.prompt()
