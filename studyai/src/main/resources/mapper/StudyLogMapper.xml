@@ -35,4 +35,15 @@
         DELETE FROM STUDY_LOG WHERE id = #{id}
     </delete>
 
+    <select id="findByDate" parameterType="String" resultType="edu.sm.app.dto.StudyLog">
+        SELECT
+            id,
+            start_time AS startTime,
+            end_time AS endTime
+        FROM STUDY_LOG
+        WHERE start_time >= CAST(#{date} AS TIMESTAMP)
+          AND start_time &lt; (CAST(#{date} AS TIMESTAMP) + INTERVAL '1 day')
+        ORDER BY start_time ASC
+    </select>
+
 </mapper>

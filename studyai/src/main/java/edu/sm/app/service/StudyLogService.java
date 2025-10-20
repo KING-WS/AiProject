@@ -38,4 +38,8 @@ public class StudyLogService implements SmService<StudyLog, Integer> {
     public List<StudyLog> get() throws Exception {
         return studyLogRepository.selectAll();
     }
+
+    public List<StudyLog> findByDate(String date) throws Exception {
+        return studyLogRepository.findByDate(date);
+    }
 }
