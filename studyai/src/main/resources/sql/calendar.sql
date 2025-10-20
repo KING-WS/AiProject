@@ -1,6 +1,7 @@
 drop table  calendar_events;
 drop table  calendar_plan
-
+-- 달력이벤트 추가테이블
+-- ai를 사용하지 않는거
 CREATE TABLE calendar_events (
                                  id SERIAL PRIMARY KEY,
                                  title VARCHAR(255) NOT NULL,
@@ -9,6 +10,7 @@ CREATE TABLE calendar_events (
 );
 
 -- 계획테이블
+-- ai를 사용하기 위해 필요한 테이블
 CREATE TABLE study_plan (
                             id SERIAL PRIMARY KEY,
                             title VARCHAR(255) NOT NULL,
@@ -17,6 +19,7 @@ CREATE TABLE study_plan (
 );
 
 -- 상세시간표
+-- ai를 사용하기 위해 필요한 테이블
 CREATE TABLE time_block (
                             id SERIAL PRIMARY KEY,
                             study_plan_id INT NOT NULL,
