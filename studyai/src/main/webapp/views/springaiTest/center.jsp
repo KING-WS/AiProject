@@ -160,7 +160,7 @@
 <div class="container mt-4">
     <!-- AI 스터디 플래너 UI -->
     <div class="row mb-4">
-        <div class="col-md-10">
+        <div class="col-md-12">
             <div class="card">
                 <div class="card-header">
                     <h3>AI 스터디 플래너</h3>
