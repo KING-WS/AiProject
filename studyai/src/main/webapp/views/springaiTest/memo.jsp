@@ -10,6 +10,16 @@
 
 <div class="col-10">
     <div class="container mt-4">
+        <%-- 오류 메시지 표시 (페이지 리로드 시) --%>
+        <c:if test="${not empty errorMessage}">
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    ${errorMessage}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        </c:if>
+
         <%-- StudyPlan이 존재할 경우에만 전체 카드 표시 --%>
         <c:if test="${not empty studyPlan}">
             <div class="card mb-4">
@@ -67,11 +77,11 @@
                                         <td>${timeBlock.activity}</td>
                                         <td>${timeBlock.goal}</td>
                                         <td class="action-buttons">
-                                            <button type="button" class="btn btn-warning btn-sm me-1" 
+                                            <button type="button" class="btn btn-warning btn-sm me-1"
                                                     onclick="editTimeBlock(${timeBlock.id}, '${timeBlock.timeRange}', '${timeBlock.activity}', '${timeBlock.goal}')">
                                                 <i class="fas fa-edit"></i> 수정
                                             </button>
-                                            <a href="/springaiTest/deleteTimeBlock?id=${timeBlock.id}&studyPlanId=${studyPlan.id}" 
+                                            <a href="/springaiTest/deleteTimeBlock?id=${timeBlock.id}&studyPlanId=${studyPlan.id}"
                                                class="btn btn-danger btn-sm"
                                                onclick="return confirm('정말 삭제하시겠습니까?')">
                                                 <i class="fas fa-trash"></i> 삭제
@@ -110,6 +120,9 @@
             </div>
             <form id="addTimeBlockForm" action="/springaiTest/addTimeBlock" method="post">
                 <div class="modal-body">
+                    <%-- AJAX 오류 메시지를 표시할 공간 --%>
+                    <div id="add-error-message" class="alert alert-danger" style="display:none;"></div>
+
                     <input type="hidden" name="studyPlanId" value="${studyPlan.id}">
                     <input type="hidden" id="addTimeRangeHidden" name="timeRange">
 
@@ -152,6 +165,9 @@
             </div>
             <form id="editTimeBlockForm" action="/springaiTest/updateTimeBlock" method="post">
                 <div class="modal-body">
+                    <%-- AJAX 오류 메시지를 표시할 공간 --%>
+                    <div id="edit-error-message" class="alert alert-danger" style="display:none;"></div>
+
                     <input type="hidden" id="editId" name="id">
                     <input type="hidden" name="studyPlanId" value="${studyPlan.id}">
                     <input type="hidden" id="editTimeRangeHidden" name="timeRange">
@@ -197,22 +213,62 @@
             alert('삭제하였습니다.');
         });
 
-        // 시간표 추가 폼 제출 전, 시간 값을 조합하여 hidden input에 설정
-        $('#addTimeBlockForm').submit(function() {
+        // 모달이 열릴 때, 이전에 표시된 오류 메시지를 숨깁니다.
+        $('#addTimeBlockModal').on('show.bs.modal', function () {
+            $('#add-error-message').hide();
+        });
+        $('#editTimeBlockModal').on('show.bs.modal', function () {
+            $('#edit-error-message').hide();
+        });
+
+        // 시간표 추가 폼 AJAX 제출
+        $('#addTimeBlockForm').submit(function(e) {
+            e.preventDefault(); // 기본 폼 제출 방지
+
             const startTime = $('#addStartTime').val();
             const endTime = $('#addEndTime').val();
             if (startTime && endTime) {
                 $('#addTimeRangeHidden').val(startTime + '~' + endTime);
             }
+
+            const form = $(this);
+            $.ajax({
+                type: "POST",
+                url: form.attr('action'),
+                data: form.serialize(),
+                success: function(response) {
+                    location.reload(); // 성공 시 페이지 새로고침
+                },
+                error: function(xhr) {
+                    const errorMessage = xhr.responseJSON.message;
+                    $('#add-error-message').text(errorMessage).show();
+                }
+            });
         });
 
-        // 시간표 수정 폼 제출 전, 시간 값을 조합하여 hidden input에 설정
-        $('#editTimeBlockForm').submit(function() {
+        // 시간표 수정 폼 AJAX 제출
+        $('#editTimeBlockForm').submit(function(e) {
+            e.preventDefault(); // 기본 폼 제출 방지
+
             const startTime = $('#editStartTime').val();
             const endTime = $('#editEndTime').val();
             if (startTime && endTime) {
                 $('#editTimeRangeHidden').val(startTime + '~' + endTime);
             }
+
+            const form = $(this);
+            $.ajax({
+                type: "POST",
+                url: form.attr('action'),
+                data: form.serialize(),
+                success: function(response) {
+                    location.reload(); // 성공 시 페이지 새로고침
+                },
+                error: function(xhr) {
+                    const errorMessage = xhr.responseJSON.message;
+                    $('#edit-error-message').text(errorMessage).show();
+                }
+            });
         });
     });
 
@@ -229,7 +285,7 @@
             document.getElementById('editStartTime').value = times[0];
             document.getElementById('editEndTime').value = times[1];
         }
-        
+
         // Bootstrap 4 modal 표시
         $('#editTimeBlockModal').modal('show');
     }
