@@ -4,16 +4,13 @@
     <p>Left Menu</p>
     <ul class="nav nav-pills flex-column">
         <li class="nav-item">
-            <a class="nav-link" href="<c:url value="/springaiTest/ai1"/> ">ai1</a>
+            <a class="nav-link" href="<c:url value="/springaiTest/calendar"/> ">캘린더</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="<c:url value="/springaiTest/ai2"/> ">ai2</a>
+            <a class="nav-link" href="<c:url value="/springaiTest/pdf"/> ">파일분석하기</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" href="<c:url value="/springaiTest/ai3"/> ">ai3</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="<c:url value="/springaiTest/ai4"/> ">ai4</a>
+            <a class="nav-link" href="<c:url value="/springaiTest/ai2"/> ">순공타이머</a>
         </li>
 
 
