@@ -3,7 +3,6 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/aiproject.iml" filepath="$PROJECT_DIR$/aiproject.iml" />
-      <module fileurl="file://$PROJECT_DIR$/studyai/studyai.iml" filepath="$PROJECT_DIR$/studyai/studyai.iml" />
     </modules>
   </component>
 </project>
