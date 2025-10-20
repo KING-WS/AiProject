@@ -5,3 +5,8 @@ spring:
     multipart:
       max-file-size: 10MB
       max-request-size: 10MB
+  ai:
+    openai:
+      embedding:
+        options:
+          model: text-embedding-3-small

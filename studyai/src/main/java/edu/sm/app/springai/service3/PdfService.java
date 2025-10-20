@@ -4,7 +4,11 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.document.Document;
+import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.reader.pdf.PagePdfDocumentReader;
+import org.springframework.ai.transformer.splitter.TokenTextSplitter;
+import org.springframework.ai.vectorstore.SimpleVectorStore;
+import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -17,7 +21,9 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 @Service
@@ -27,6 +33,10 @@ public class PdfService {
 
     private final Path rootLocation = Paths.get("src/main/resources/pdf_uploads");
     private final ChatClient.Builder chatClientBuilder;
+    private final EmbeddingModel embeddingModel; // 벡터 변환을 위한 모델
+
+    // 파일별로 생성된 벡터 저장소를 관리하기 위한 맵
+    private final Map<String, VectorStore> vectorStoreMap = new ConcurrentHashMap<>();
 
     @PostConstruct
     public void init() {
@@ -54,13 +64,78 @@ public class PdfService {
             Path destinationFile = this.rootLocation.resolve(Paths.get(storedFilename)).normalize().toAbsolutePath();
 
             Files.copy(file.getInputStream(), destinationFile, StandardCopyOption.REPLACE_EXISTING);
-
             log.info("파일 저장 완료: {}", storedFilename);
+
+            // 파일 저장 후, 즉시 벡터 저장소 생성 및 로드
+            this.createAndStoreVectors(storedFilename);
+
             return storedFilename;
-        } catch (IOException e) {
-            log.error("파일 저장에 실패했습니다.", e);
-            throw new RuntimeException("Failed to store file.", e);
+        } catch (Exception e) {
+            log.error("파일 저장 또는 벡터화에 실패했습니다.", e);
+            throw new RuntimeException("Failed to store or vectorize file.", e);
         }
+    }
+
+    private void createAndStoreVectors(String filename) {
+        try {
+            Path filePath = rootLocation.resolve(filename).normalize();
+            UrlResource resource = new UrlResource(filePath.toUri());
+
+            // 1. PDF를 읽어 Document 객체로 변환
+            PagePdfDocumentReader pdfReader = new PagePdfDocumentReader(resource);
+            List<Document> documents = pdfReader.read();
+
+            // 2. 텍스트를 의미있는 단위(chunk)로 분할
+            TokenTextSplitter textSplitter = new TokenTextSplitter();
+            List<Document> splitDocs = textSplitter.apply(documents);
+
+            // 3. 인메모리 벡터 저장소 생성
+            VectorStore vectorStore = SimpleVectorStore.builder(this.embeddingModel).build();
+
+            // 4. 분할된 텍스트를 벡터로 변환하여 저장소에 추가
+            vectorStore.add(splitDocs);
+
+            // 5. 파일 이름과 벡터 저장소를 맵에 저장하여 관리
+            vectorStoreMap.put(filename, vectorStore);
+            log.info("벡터 저장소 생성 및 로드 완료: {}", filename);
+
+        } catch (MalformedURLException e) {
+            log.error("벡터 저장소 생성 실패 (파일 경로 오류): {}", filename, e);
+        }
+    }
+
+    public String askQuestion(String filename, String question) {
+        VectorStore vectorStore = vectorStoreMap.get(filename);
+        if (vectorStore == null) {
+            log.warn("요청된 파일에 대한 벡터 저장소가 존재하지 않습니다: {}", filename);
+            return "죄송합니다. 먼저 해당 PDF 파일을 업로드하고 분석해야 합니다.";
+        }
+
+        // 1. 질문과 가장 유사한 텍스트 조각(문맥)을 벡터 저장소에서 검색
+        List<Document> similarDocs = vectorStore.similaritySearch(question);
+
+        // 2. 검색된 문맥을 하나의 문자열로 결합
+        String context = similarDocs.stream()
+                .map(Document::getText)
+                .collect(Collectors.joining("\n"));
+
+        // 3. AI에게 전달할 프롬프트 구성
+        String prompt = """
+            다음 문맥(context)을 참고하여 질문에 대해 답변해 주세요.
+            문맥에서 답을 찾을 수 없는 경우, "문서에 관련 내용이 없습니다."라고 답변해 주세요.
+
+            [문맥]
+            %s
+
+            [질문]
+            %s
+            """.formatted(context, question);
+
+        ChatClient chatClient = chatClientBuilder.build();
+        return chatClient.prompt()
+                .user(prompt)
+                .call()
+                .content();
     }
 
     public String summarize(String filename) {

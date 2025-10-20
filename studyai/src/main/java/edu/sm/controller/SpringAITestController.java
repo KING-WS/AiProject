@@ -82,4 +82,16 @@ public class SpringAITestController {
         }
     }
 
+    @PostMapping("/pdf/ask")
+    @ResponseBody
+    public ResponseEntity<?> askQuestion(@RequestParam("filename") String filename, @RequestParam("question") String question) {
+        try {
+            String answer = pdfService.askQuestion(filename, question);
+            return ResponseEntity.ok(Map.of("answer", answer));
+        } catch (Exception e) {
+            log.error("PDF 질문 답변 실패: {}", filename, e);
+            return ResponseEntity.badRequest().body(Map.of("message", "질문 답변 중 오류가 발생했습니다: " + e.getMessage()));
+        }
+    }
+
 }

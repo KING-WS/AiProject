@@ -4,21 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a9756088-3f1d-4001-bc34-ab4b97cece14" name="Changes" comment="1020">
-      <change afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+    <list default="true" id="a9756088-3f1d-4001-bc34-ab4b97cece14" name="Changes" comment="1020 첫번째 CheckPoint">
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/studyai/src/main/java/edu/sm/app/springai/service3/PdfService.java" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/java/edu/sm/app/springai/service3/PdfService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/studyai/src/main/java/edu/sm/controller/SpringAITestController.java" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/java/edu/sm/controller/SpringAITestController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/application-dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/resources/application-dev.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/webapp/views/index.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/webapp/views/index.jsp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/webapp/views/springaiTest/ai1.jsp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/webapp/views/springaiTest/ai2.jsp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/webapp/views/springaiTest/ai3.jsp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/webapp/views/springaiTest/ai4.jsp" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/webapp/views/springaiTest/left.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/webapp/views/springaiTest/left.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/pdf_uploads/fb2ddfe9-9500-4443-aaef-794fd8e7d978.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/static/js/pdf.js" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/resources/static/js/pdf.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -86,6 +79,8 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Gradle.Build studyai.executor": "Run",
+    "Gradle.Download Sources.executor": "Run",
     "Gradle.studyai [bootRun].executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
@@ -159,6 +154,15 @@
       <updated>1760919037018</updated>
       <workItem from="1760919038205" duration="114000" />
     </task>
+    <task id="LOCAL-00001" summary="1020 첫번째 CheckPoint">
+      <option name="closed" value="true" />
+      <created>1760942439453</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1760942439453</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -166,6 +170,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="1020" />
-    <option name="LAST_COMMIT_MESSAGE" value="1020" />
+    <MESSAGE value="1020 첫번째 CheckPoint" />
+    <option name="LAST_COMMIT_MESSAGE" value="1020 첫번째 CheckPoint" />
   </component>
 </project>
