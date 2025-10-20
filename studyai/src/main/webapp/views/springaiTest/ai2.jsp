@@ -37,6 +37,47 @@
                     this.send(pngBlob);
                 });
             }, 5000); // 5초
+
+            $('#saveBtn').on('click', () => {
+                this.saveStudyTime();
+            });
+        },
+
+        saveStudyTime: async function() {
+            const saveButton = $('#saveBtn');
+            if (this.elapsedTime === 0) {
+                alert('측정된 시간이 없습니다.');
+                return;
+            }
+
+            if (this.isRunning) {
+                this.stopTimer();
+            }
+
+            saveButton.prop('disabled', true).text('저장 중...'); // 버튼 비활성화 및 텍스트 변경
+
+            try {
+                const response = await fetch('/springaiTest/saveStudy', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: 'elapsedTime=' + this.elapsedTime
+                });
+
+                if (response.ok) {
+                    const resultText = await response.text();
+                    alert(resultText);
+                    this.resetTimer(); // 저장 후 타이머 리셋
+                } else {
+                    alert('학습 시간 저장에 실패했습니다.');
+                }
+            } catch (error) {
+                console.error('Error saving study time:', error);
+                alert('저장 중 오류가 발생했습니다.');
+            } finally {
+                saveButton.prop('disabled', false).text('학습 시간 저장'); // 버튼 활성화 및 텍스트 복원
+            }
         },
 
         previewCamera: function (videoId) {
@@ -150,6 +191,8 @@
             <div class="text-center">
                 <div id="stopwatch">00:00:00</div>
                 <div id="status" class="not-studying">자리 비움 / 다른 행동 중</div>
+                <button id="saveBtn" class="btn btn-primary mt-3">학습 시간 저장</button>
+                <a href="/springaiTest/studyCalendar" class="btn btn-info mt-3">학습 캘린더 보기</a>
             </div>
             <hr>
             <div class="container p-3 my-3 border">
