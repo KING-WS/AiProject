@@ -16,6 +16,17 @@
                             <label for="event-title">일정 제목</label>
                             <input type="text" id="event-title" name="title" class="form-control" value="${studyPlan.title}">
                         </div>
+
+                        <!-- 시작일자 및 종료일자 추가 -->
+                        <div class="form-group">
+                            <label for="start-date">시작일자</label>
+                            <input type="date" id="start-date" name="start" class="form-control" value="${studyPlan.start}">
+                        </div>
+                        <div class="form-group">
+                            <label for="end-date">종료일자</label>
+                            <input type="date" id="end-date" name="end" class="form-control" value="${studyPlan.end}">
+                        </div>
+
                         <button type="submit" class="btn btn-primary">수정</button>
                         <a id="delete-btn" href="/springaiTest/delete?id=${studyPlan.id}" class="btn btn-danger">삭제</a>
                         <a href="/springaiTest" class="btn btn-secondary">목록으로</a>

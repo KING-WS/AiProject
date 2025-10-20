@@ -36,10 +36,16 @@
                         url: '/api/study-plans',
                         color: '#28a745', // 스터디 계획은 초록색
                         textColor: 'white',
-                        // 서버에서 받은 데이터에 클릭 시 이동할 URL을 추가합니다.
+                        // 서버에서 받은 데이터에 클릭 시 이동할 URL을 추가하고, end 날짜를 조정합니다.
                         eventDataTransform: function(plan) {
+                            // FullCalendar의 end 날짜는 exclusive이므로, 표시에 하루를 더해줍니다.
+                            const endDate = new Date(plan.end);
+                            endDate.setDate(endDate.getDate() + 1);
+                            const adjustedEnd = endDate.toISOString().split('T')[0];
+
                             return {
                                 ...plan,
+                                end: adjustedEnd, // 조정된 end 날짜 사용
                                 url: '/springaiTest/memo?id=' + plan.id + '&title=' + encodeURIComponent(plan.title)
                             };
                         }
@@ -96,6 +102,49 @@
                 complete: () => $('#generate-plan-btn').text('계획 생성').prop('disabled', false)
             });
         });
+
+        // --- 음성 인식 기능 추가 ---
+        const recognition = window.webkitSpeechRecognition ? new webkitSpeechRecognition() : null;
+        if (recognition) {
+            recognition.lang = 'ko-KR'; // 한국어 설정
+            recognition.interimResults = false; // 중간 결과는 받지 않음
+            recognition.maxAlternatives = 1;
+
+            const studyPrompt = $('#study-prompt');
+            const voiceBtn = $('#start-voice-btn');
+
+            recognition.onstart = function() {
+                voiceBtn.text('음성 인식 중...').prop('disabled', true);
+            };
+
+            recognition.onspeechend = function() {
+                recognition.stop();
+            };
+            
+            recognition.onend = function() {
+                voiceBtn.text('음성으로 입력').prop('disabled', false);
+            };
+
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript;
+                // 기존 내용에 이어서 추가합니다.
+                studyPrompt.val(studyPrompt.val() + transcript);
+            };
+
+            recognition.onerror = function(event) {
+                alert('음성 인식 오류: ' + event.error);
+                voiceBtn.text('음성으로 입력').prop('disabled', false);
+            };
+
+            $('#start-voice-btn').click(() => {
+                recognition.start();
+            });
+
+        } else {
+            // 음성 인식을 지원하지 않는 브라우저의 경우 버튼을 숨깁니다.
+            $('#start-voice-btn').hide();
+            console.log('음성 인식이 지원되지 않는 브라우저입니다.');
+        }
     });
 </script>
 <div class="col-10">
@@ -112,6 +161,7 @@
                     <div class="input-group">
                         <input type="text" id="study-prompt" class="form-control" placeholder="예: 3일 안에 스프링 부트 마스터하기">
                         <div class="input-group-append">
+                            <button id="start-voice-btn" class="btn btn-info">음성으로 입력</button>
                             <button id="generate-plan-btn" class="btn btn-success">계획 생성</button>
                         </div>
                     </div>
