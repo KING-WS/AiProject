@@ -4,12 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4bcf3c8a-2f8e-4f25-b5c7-647cad5ccf3a" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules/studyai.main.iml" beforeDir="false" />
+    <list default="true" id="4bcf3c8a-2f8e-4f25-b5c7-647cad5ccf3a" name="Changes" comment="1020 카메라로 사용자 공부 감시 및 자동 스톱워치 기능 추가 완료">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/webapp/views/springaiTest/ai2.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/webapp/views/springaiTest/ai2.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -62,6 +58,7 @@
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
         <entry key="$PROJECT_DIR$" value="scy" />
+        <entry key="$PROJECT_DIR$" value="kws" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -96,7 +93,7 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
     "deletionFromPopupRequiresConfirmation": "false",
-    "git-widget-placeholder": "kws",
+    "git-widget-placeholder": "test1",
     "junie.onboarding.icon.badge.shown": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -160,11 +157,24 @@
       <workItem from="1751336372921" duration="77000" />
       <workItem from="1760682200188" duration="23000" />
       <workItem from="1760919877640" duration="998000" />
-      <workItem from="1760927948130" duration="1426000" />
+      <workItem from="1760927948130" duration="2821000" />
     </task>
+    <task id="LOCAL-00001" summary="1020 카메라로 사용자 공부 감시 및 자동 스톱워치 기능 추가 완료">
+      <option name="closed" value="true" />
+      <created>1760939110851</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1760939110851</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="1020 카메라로 사용자 공부 감시 및 자동 스톱워치 기능 추가 완료" />
+    <option name="LAST_COMMIT_MESSAGE" value="1020 카메라로 사용자 공부 감시 및 자동 스톱워치 기능 추가 완료" />
   </component>
 </project>
