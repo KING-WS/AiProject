@@ -4,12 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4bcf3c8a-2f8e-4f25-b5c7-647cad5ccf3a" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
+    <list default="true" id="a9756088-3f1d-4001-bc34-ab4b97cece14" name="Changes" comment="1020 첫번째 CheckPoint">
       <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules/studyai.main.iml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/webapp/views/springaiTest/ai2.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/webapp/views/springaiTest/ai2.jsp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/studyai/src/main/java/edu/sm/app/springai/service3/PdfService.java" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/java/edu/sm/app/springai/service3/PdfService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/studyai/src/main/java/edu/sm/controller/SpringAITestController.java" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/java/edu/sm/controller/SpringAITestController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/pdf_uploads/fb2ddfe9-9500-4443-aaef-794fd8e7d978.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/static/js/pdf.js" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/resources/static/js/pdf.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -24,9 +26,6 @@
   <component name="ExternalProjectsManager">
     <system id="GRADLE">
       <state>
-        <task path="$PROJECT_DIR$/studyai">
-          <activation />
-        </task>
         <task path="$PROJECT_DIR$/studyai">
           <activation />
         </task>
@@ -55,55 +54,43 @@
       </state>
     </system>
   </component>
-  <component name="Git.Merge.Settings">
-    <option name="BRANCH" value="origin/scy" />
-  </component>
   <component name="Git.Settings">
-    <option name="RECENT_BRANCH_BY_REPOSITORY">
-      <map>
-        <entry key="$PROJECT_DIR$" value="scy" />
-      </map>
-    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
   &quot;lastFilter&quot;: {
     &quot;state&quot;: &quot;OPEN&quot;,
-    &quot;assignee&quot;: &quot;KING-WS&quot;
+    &quot;assignee&quot;: &quot;shinchangyoung&quot;
   }
 }</component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/KING-WS/AIProject.git&quot;,
-    &quot;accountId&quot;: &quot;27ee2ee6-2530-41a7-a780-8086a740ba02&quot;
+    &quot;accountId&quot;: &quot;baf89dae-8134-4d56-8a15-d90948c5c3ca&quot;
   }
 }</component>
   <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 4
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 0
 }</component>
-  <component name="ProjectId" id="34BLpEtRCV81pcepxwHvQCez0y6" />
+  <component name="ProjectId" id="34J5rvs19MGv9njiTwTKA8PNTnz" />
   <component name="ProjectViewState">
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "Gradle.C:/smjava/AiProject/studyai [bootRun].executor": "Run",
-    "Gradle.C:/smjava/aiproject/studyai [clean].executor": "Run",
-    "Gradle.studyai [bootRun] (1).executor": "Run",
+    "Gradle.Build studyai.executor": "Run",
+    "Gradle.Download Sources.executor": "Run",
     "Gradle.studyai [bootRun].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "deletionFromPopupRequiresConfirmation": "false",
-    "git-widget-placeholder": "kws",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "minwoo",
     "junie.onboarding.icon.badge.shown": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "File.Encoding",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
     "to.speed.mode.migration.done": "true",
     "vue.rearranger.settings.migration": "true"
   },
@@ -113,7 +100,7 @@
     ]
   }
 }]]></component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Gradle.studyai [bootRun]">
     <configuration name="studyai [bootRun]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -136,6 +123,14 @@
       <RunAsTest>false</RunAsTest>
       <method v="2" />
     </configuration>
+    <configuration name="AiApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="studyai.main" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="edu.sm.AiApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <recent_temporary>
       <list>
         <item itemvalue="Gradle.studyai [bootRun]" />
@@ -145,26 +140,37 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-9823dce3aa75-fbdcb00ec9e3-intellij.indexing.shared.core-IU-251.27812.49" />
-        <option value="bundled-js-predefined-d6986cc7102b-09060db00ec0-JavaScript-IU-251.27812.49" />
+        <option value="bundled-jdk-9823dce3aa75-fbdcb00ec9e3-intellij.indexing.shared.core-IU-251.26927.53" />
+        <option value="bundled-js-predefined-d6986cc7102b-09060db00ec0-JavaScript-IU-251.26927.53" />
       </set>
     </attachedChunks>
   </component>
   <component name="TaskManager">
-    <task active="true" id="Default" summary="디폴트 작업">
-      <changelist id="4bcf3c8a-2f8e-4f25-b5c7-647cad5ccf3a" name="Changes" comment="" />
-      <created>1751336372920</created>
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="a9756088-3f1d-4001-bc34-ab4b97cece14" name="Changes" comment="" />
+      <created>1760919037018</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1751336372920</updated>
-      <workItem from="1751336372921" duration="77000" />
-      <workItem from="1760682200188" duration="23000" />
-      <workItem from="1760919877640" duration="998000" />
-      <workItem from="1760927948130" duration="1426000" />
+      <updated>1760919037018</updated>
+      <workItem from="1760919038205" duration="114000" />
     </task>
+    <task id="LOCAL-00001" summary="1020 첫번째 CheckPoint">
+      <option name="closed" value="true" />
+      <created>1760942439453</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1760942439453</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="1020" />
+    <MESSAGE value="1020 첫번째 CheckPoint" />
+    <option name="LAST_COMMIT_MESSAGE" value="1020 첫번째 CheckPoint" />
   </component>
 </project>
