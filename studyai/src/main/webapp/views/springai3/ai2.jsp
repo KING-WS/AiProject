@@ -1,195 +1,105 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
-
 <script>
     let ai2 = {
         init:function(){
+            this.previewCamera('video');
 
-
-            this.startQuestion();
-
-            $('#send').click(()=>{
-                this.send();
+            $('#send_btn').click(()=>{
+                this.captureFrame("video", (pngBlob) => {
+                    this.send(pngBlob);
+                });
             });
-            $('#spinner').css('visibility','hidden');
         },
-        startQuestion:function(){
-            // 마이크 초기화
-            springai.voice.initMic(this);
-            let qForm = `
-            <div class="media border p-3">
-<!--              <img src="/image/user.png" alt="John Doe" class="mr-3 mt-3 rounded-circle" style="width:60px;">-->
-               <div  class="speakerPulse"
-              style="width: 30px; height: 30px;
-              background: url('/image/speaker-yellow.png') no-repeat center center / contain;"></div>음성으로 질문하세요
-            </div>
-    `;
-            // 사용자가 음성을 입력할 차례임을 알려주는 UI 추가
-            $('#result').prepend(qForm);
+        previewCamera:function(videoId){
+            const video = document.getElementById(videoId);
+            //카메라를 활성화하고 <video>에서 보여주기
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then((stream) => {
+                    video.srcObject = stream;
+                    video.play();
+                })
+                .catch((error) => {
+                    console.error('카메라 접근 에러:', error);
+                });
         },
-        handleVoice: async function(mp3Blob){
+        captureFrame:function(videoId, handleFrame){
+            const video = document.getElementById(videoId);
+            $('#capture').empty();
 
-            //스피너 보여주기
+            //캔버스를 생성해서 비디오 크기와 동일하게 맞춤
+            const canvas = document.createElement('canvas');
+            $('#capture').append(canvas);
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+
+            // 캔버스로부터  2D로 드로잉하는 Context를 얻어냄
+            const context = canvas.getContext('2d');
+
+            // 비디오 프레임을 캔버스에 드로잉
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            // 드로잉된 프레임을 PNG 포맷의 blob 데이터로 얻기
+            canvas.toBlob((blob) => {
+                handleFrame(blob);
+            }, 'image/png');
+        },
+        send: async function(pngBlob){
             $('#spinner').css('visibility','visible');
 
-            // 멀티파트 폼 구성
+            // 멀티파트 폼 구성하기
             const formData = new FormData();
-            formData.append("speech", mp3Blob, 'speech.mp3');
+            formData.append('attach', pngBlob, 'frame.png');
 
-            // 녹화된 음성을 텍스트로 변환 요청
-            const response = await fetch("/ai3/stt", {
+            // AJAX 요청
+            const response = await fetch('${adminserver}aimsg2', {
                 method: "post",
                 headers: {
-                    // Content-Type은 자동 생성되는 것을 사용해야함(파트 구분선 포함)
-                    'Accept': 'text/plain'
+                    'Accept': 'application/json'
                 },
                 body: formData
             });
 
-            // 텍스트 질문을 채팅 패널에 보여주기
-            const questionText = await response.text();
-            console.log('Handle:'+questionText);
+            if(response.ok){
+                alert('Success');
+            }else{
+                alert('Fail');
+            }
 
 
-            let qForm = `
-              <div class="media border p-3">
-                <img src="/image/user.png" alt="John Doe" class="mr-3 mt-3 rounded-circle" style="width:60px;">
-                <div class="media-body">
-                  <h6>John Doe</h6>
-                  <p>`+questionText+`</p>
-                </div>
-              </div>
-         `;
-            $('#result').prepend(qForm);
-
-
-            await this.chat(questionText);
-
-
-
-        },
-        chat:async function(questionText){
-            const response = await fetch("/ai3/chat-text", {
-                method: "post",
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                    'Accept': 'application/json'
-                },
-                body: new URLSearchParams({ question: questionText })
-            });
-
-            // AI 답변을 보여줄 엘리먼트를 채팅 패널에 추가하기
-
-
-            // 응답 JSON 받기
-            const answerJson = await response.json();
-            console.log(answerJson);
-
-            //음성 답변을 재생하기 위한 소스 설정
-            const audioPlayer = document.getElementById("audioPlayer");
-            audioPlayer.src = "data:audio/mp3;base64," + answerJson.audio;
-
-            //음성 답변이 재생 시작되면 콜백되는 함수 등록
-            audioPlayer.addEventListener("play", () => {
-                //텍스트 답변을 채팅 패널에 보여주기
-                let uuid = this.makeUi("result");
-                let answer = answerJson.text;
-                $('#'+uuid).html(answer);
-            }, { once: true });
-
-            //음성 답변이 재생 완료되었을 때 콜백되는 함수 등록
-            audioPlayer.addEventListener("ended", () => {
-                // 음성 답변 스피커 애니메이션 중지
-                // 스피너 숨기기
-                $('#spinner').css('visibility','hidden');
-                console.log("대화 종료");
-                // 음성 질문 다시 받기
-                this.startQuestion();
-            }, { once: true });
-
-            audioPlayer.play();
-        },
-        send: async function(){
-            $('#spinner').css('visibility','visible');
-
-            let question = $('#question').val();
-            let qForm = `
-            <div class="media border p-3">
-              <img src="/image/user.png" alt="John Doe" class="mr-3 mt-3 rounded-circle" style="width:60px;">
-              <div class="media-body">
-                <h6>John Doe</h6>
-                <p>`+question+`</p>
-              </div>
-            </div>
-    `;
-            $('#result').prepend(qForm);
-
-            const response = await fetch('/ai2/bean-output-converter', {
-                method: "post",
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                    'Accept': 'application/json'
-                },
-                body: new URLSearchParams({ city: question })
-            });
-
-            let uuid = this.makeUi("result");
-
-            const jsonString = await response.text();
-            const jsonObject = JSON.parse(jsonString);
-            const prettyJson = JSON.stringify(jsonObject, null, 2);
-            $('#'+uuid).html(prettyJson)
-
-
-            $('#spinner').css('visibility','hidden');
-
-        },
-        makeUi:function(target){
-            let uuid = "id-" + crypto.randomUUID();
-
-            let aForm = `
-          <div class="media border p-3">
-            <div class="media-body">
-              <h6>GPT4 </h6>
-              <p><pre id="`+uuid+`"></pre></p>
-            </div>
-            <img src="/image/assistant.png" alt="John Doe" class="ml-3 mt-3 rounded-circle" style="width:60px;">
-          </div>
-    `;
-            $('#'+target).prepend(aForm);
-            return uuid;
         }
-
     }
 
     $(()=>{
-        ai2.init();
+        center.init();
     });
-
 </script>
 
 
 <div class="col-sm-10">
-    <h2>Spring AI 2</h2>
+    <h2>Spring AI Center</h2>
+
     <div class="row">
-        <div class="col-sm-8">
-            <h4>음성으로 질문 하세요</h4>
-            <audio id="audioPlayer" controls style="display:none;"></audio>
+        <div class="col-sm-12">
+            <div class="row">
+                <div class="col-sm-2">
+                    <button class="btn btn-primary" id="send_btn">
+                        Send
+                    </button>
+                </div>
+            </div>
+            <div class="container p-3 my-3 border" style="overflow: auto;width:auto;height: 300px;">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <video id="video" src="" alt="" height="200" autoplay />
+                    </div>
+                    <div class="col-sm-6" id="capture">
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="col-sm-2">
-            <%--      <button type="button" class="btn btn-primary" id="send">Send</button>--%>
-        </div>
-        <div class="col-sm-2">
-            <button class="btn btn-primary" disabled >
-                <span class="spinner-border spinner-border-sm" id="spinner"></span>
-                Loading..
-            </button>
-        </div>
-    </div>
-
-
-    <div id="result" class="container p-3 my-3 border" style="overflow: auto;width:auto;height: 500px;">
 
     </div>
 

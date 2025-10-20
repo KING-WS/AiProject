@@ -111,32 +111,32 @@
     <div class="collapse navbar-collapse" id="collapsibleNavbar">
         <ul class="navbar-nav">
             <li class="nav-item">
-                <a class="nav-link" href="<c:url value="/springai1"/>">SrpingAi1</a>
+                <a class="nav-link" href="<c:url value="/springai1"/>">SpringAi1</a>
             </li>
         </ul>
         <ul class="navbar-nav">
             <li class="nav-item">
-                <a class="nav-link" href="<c:url value="/springai2"/>">SrpingAi2</a>
+                <a class="nav-link" href="<c:url value="/springai2"/>">SpringAi2</a>
             </li>
         </ul>
         <ul class="navbar-nav">
             <li class="nav-item">
-                <a class="nav-link" href="<c:url value="/springai3"/>">SrpingAi3</a>
+                <a class="nav-link" href="<c:url value="/springai3"/>">SpringAi3</a>
             </li>
         </ul>
         <ul class="navbar-nav">
             <li class="nav-item">
-                <a class="nav-link" href="<c:url value="/springai4"/>">SrpingAi4</a>
+                <a class="nav-link" href="<c:url value="/springai4"/>">SpringAi4</a>
             </li>
         </ul>
         <ul class="navbar-nav">
             <li class="nav-item">
-                <a class="nav-link" href="<c:url value="/springai5"/>">SrpingAi5</a>
+                <a class="nav-link" href="<c:url value="/springai5"/>">SpringAi5</a>
             </li>
         </ul>
         <ul class="navbar-nav">
             <li class="nav-item">
-                <a class="nav-link" href="<c:url value="/springaiTest"/>">SrpingAiTest</a>
+                <a class="nav-link" href="<c:url value="/springaiTest"/>">SpringAiTest</a>
             </li>
         </ul>
     </div>

@@ -1,84 +1,80 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
-
 <script>
-    let ai1 = {
+    let ai2 = {
         init:function(){
-            $('#send').click(()=>{
-                this.send();
+            this.previewCamera('video');
+
+            $('#send_btn').click(()=>{
+                this.captureFrame("video", (pngBlob) => {
+                    this.send(pngBlob);
+                });
             });
-            $('#spinner').css('visibility','hidden');
         },
-        send: async function(){
+        previewCamera:function(videoId){
+            const video = document.getElementById(videoId);
+            //카메라를 활성화하고 <video>에서 보여주기
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then((stream) => {
+                    video.srcObject = stream;
+                    video.play();
+                })
+                .catch((error) => {
+                    console.error('카메라 접근 에러:', error);
+                });
+        },
+        captureFrame:function(videoId, handleFrame){
+            const video = document.getElementById(videoId);
+            $('#capture').empty();
+
+            //캔버스를 생성해서 비디오 크기와 동일하게 맞춤
+            const canvas = document.createElement('canvas');
+            $('#capture').append(canvas);
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+
+            // 캔버스로부터  2D로 드로잉하는 Context를 얻어냄
+            const context = canvas.getContext('2d');
+
+            // 비디오 프레임을 캔버스에 드로잉
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            // 드로잉된 프레임을 PNG 포맷의 blob 데이터로 얻기
+            canvas.toBlob((blob) => {
+                handleFrame(blob);
+            }, 'image/png');
+        },
+        send: async function(pngBlob){
             $('#spinner').css('visibility','visible');
 
-            let text = $('#textInput').val();
+            // 멀티파트 폼 구성하기
+            const formData = new FormData();
+            formData.append('attach', pngBlob, 'frame.png');
 
-            const response = await fetch('/ai3/tts', {
+            // AJAX 요청
+            const response = await fetch('${adminserver}aimsg2', {
                 method: "post",
                 headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                    'Accept': 'application/octet-stream'
+                    'Accept': 'application/json'
                 },
-                body: new URLSearchParams({ text: text })
+                body: formData
             });
 
-            const audioPlayer = document.getElementById("audioPlayer");
-            await this.playAudio(response, audioPlayer);
-
-            audioPlayer.addEventListener("play", () => {
-                $('#spinner').css('visibility','hidden');
-            }, { once: true });
-
-        },
-        playAudio:async function(response, audioPlayer){
-            try {
-                // 스트리밍을 위한 미디어소스 생성과 audioPlaye 소스로 설정
-                const mediaSource = new MediaSource();
-                audioPlayer.src = URL.createObjectURL(mediaSource);
-
-                // 스트림이 열리면 콜백되는 함수 등록
-                mediaSource.addEventListener('sourceopen', async () => {
-                    // 본문의 오디오 데이터 타입을 알려주고 데이터 버퍼 준비
-                    // MIME 타입은 서버에서 실제 인코딩한 포맷으로 맞춰야 함
-                    // 예) MP3: 'audio/mpeg', WAV: 'audio/wav'
-                    const sourceBuffer = mediaSource.addSourceBuffer('audio/mpeg');
-                    // 응답 본문을 읽는 리더 얻기
-                    const reader = response.body.getReader();
-                    // 스트리밍되는 데이터가 있을 동안 반복
-                    while (true) {
-                        // 스트리밍 음성 데이터(청크) 읽기
-                        const { done, value } = await reader.read();
-                        //스트리밍이 종료될 경우 스트림을 닫고 반복 중지
-                        if (done) {
-                            mediaSource.endOfStream();
-                            break;
-                        }
-                        // 스트리밍이 계속 진행 중일 경우
-                        await new Promise(resolve => {
-                            // 버퍼 데이터가 갱신 완료될 때마다 핸들러(resolve) 실행,
-                            // { once: true }: 핸들러를 한 번만 실행한 후 자동으로 제거
-                            sourceBuffer.addEventListener('updateend', resolve, { once: true });
-                            // 버퍼에 데이터 추가
-                            sourceBuffer.appendBuffer(value);
-                        });
-                    }
-                });
-                // 재생 시작
-                audioPlayer.play();
-            } catch (error) {
-                console.log(error);
+            if(response.ok){
+                alert('Success');
+            }else{
+                alert('Fail');
             }
 
+
         }
-
-
     }
-    $(()=>{
-        ai1.init();
-    });
 
+    $(()=>{
+        center.init();
+    });
 </script>
 
 
