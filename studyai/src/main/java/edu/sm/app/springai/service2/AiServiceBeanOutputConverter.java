@@ -39,7 +39,6 @@ public class AiServiceBeanOutputConverter {
         JSON이 유효하고 형식이 올바른지 확인하세요.
         예를 들어, 사용자가 3일 계획을 원하면 배열에 3개의 JSON 객체를 제공해야 합니다.
         하루짜리 작업의 경우 'end' 날짜는 'start' 날짜와 동일해야 합니다.
-
         다음은 출력 JSON 형식의 예시입니다:
         [
           {

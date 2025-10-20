@@ -28,7 +28,8 @@ public class StudyPlanService implements SmService<StudyPlan, Integer> {
 
         // AI가 생성한 각 계획을 DB에 저장
         for (StudyPlan plan : plans) {
-            studyPlanRepository.insert(plan);
+            // register 메서드를 사용하여 StudyPlan과 TimeBlock을 함께 저장
+            register(plan);
         }
     }
 

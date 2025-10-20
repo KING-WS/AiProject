@@ -15,7 +15,7 @@
     <select id="findByStudyPlanId" resultMap="timeBlockResultMap" parameterType="int">
         SELECT id, study_plan_id, time_range, activity, goal
         FROM time_block
-        WHERE study_plan_id = #{id}
+        WHERE study_plan_id = #{studyPlanId}
     </select>
 
     <select id="select" resultMap="timeBlockResultMap" parameterType="int">
