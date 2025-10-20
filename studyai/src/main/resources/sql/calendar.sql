@@ -8,9 +8,21 @@ CREATE TABLE calendar_events (
                                  end_date VARCHAR(50)
 );
 
+-- 계획테이블
 CREATE TABLE study_plan (
                             id SERIAL PRIMARY KEY,
                             title VARCHAR(255) NOT NULL,
                             start_date VARCHAR(50) NOT NULL,
                             end_date VARCHAR(50)
 );
+
+-- 상세시간표
+CREATE TABLE time_block (
+                            id SERIAL PRIMARY KEY,
+                            study_plan_id INT NOT NULL,
+                            time_range VARCHAR(255),
+                            activity VARCHAR(255),
+                            goal VARCHAR(255),
+                            FOREIGN KEY (study_plan_id) REFERENCES study_plan(id) ON DELETE CASCADE
+);
+
