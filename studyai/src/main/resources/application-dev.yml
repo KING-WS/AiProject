@@ -65,7 +65,7 @@ logging:
 #@Value("${}")
 app:
   url:
-    adminserver: https://192.168.1.11:8444/
+    adminserver: https://192.168.1.6:8446/
 #    adminserver: https://121.127.97.121:8444/
   key:
     skey: ${MY_KEY} #incyption, decription 제일 중요함!!!!!!!!!

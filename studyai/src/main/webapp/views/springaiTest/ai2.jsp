@@ -1,108 +1,105 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
 <script>
-    // AI 채팅 관련 기능을 관리하는 JavaScript 객체
-    let ai1 = {
-        /**
-         * 페이지 로딩 시 초기화를 담당하는 함수.
-         * 'Send' 버튼에 클릭 이벤트를 연결하고, 로딩 스피너를 숨깁니다.
-         */
+    let ai2 = {
         init:function(){
-            $('#send').click(()=>{
-                this.send();
+            this.previewCamera('video');
+
+            $('#send_btn').click(()=>{
+                this.captureFrame("video", (pngBlob) => {
+                    this.send(pngBlob);
+                });
             });
-            // 페이지가 처음 로드될 때 로딩 스피너를 보이지 않게 처리
-            $('#spinner').css('visibility','hidden');
         },
-        /**
-         * 사용자가 입력한 질문을 서버로 전송하는 함수.
-         */
-        send: function(){
-            // 1. 서버에 요청을 보내는 동안 로딩 스피너를 화면에 표시
+        previewCamera:function(videoId){
+            const video = document.getElementById(videoId);
+            //카메라를 활성화하고 <video>에서 보여주기
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then((stream) => {
+                    video.srcObject = stream;
+                    video.play();
+                })
+                .catch((error) => {
+                    console.error('카메라 접근 에러:', error);
+                });
+        },
+        captureFrame:function(videoId, handleFrame){
+            const video = document.getElementById(videoId);
+            $('#capture').empty();
+
+            //캔버스를 생성해서 비디오 크기와 동일하게 맞춤
+            const canvas = document.createElement('canvas');
+            $('#capture').append(canvas);
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+
+            // 캔버스로부터  2D로 드로잉하는 Context를 얻어냄
+            const context = canvas.getContext('2d');
+
+            // 비디오 프레임을 캔버스에 드로잉
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            // 드로잉된 프레임을 PNG 포맷의 blob 데이터로 얻기
+            canvas.toBlob((blob) => {
+                handleFrame(blob);
+            }, 'image/png');
+        },
+        send: async function(pngBlob){
             $('#spinner').css('visibility','visible');
 
-            // 2. 사용자가 입력한 질문 텍스트를 가져옴
-            let question = $('#question').val();
-            // 3. 사용자의 질문을 화면에 표시할 HTML 폼을 생성
-            let qForm = `
-            <div class="media border p-3">
-              <img src="/image/user.png" alt="John Doe" class="mr-3 mt-3 rounded-circle" style="width:60px;">
-              <div class="media-body">
-                <h6>John Doe</h6>
-                <p>`+question+`</p>
-              </div>
-            </div>
-    `;
-            // 4. 생성된 질문 폼을 #result 영역의 맨 위에 추가
-            $('#result').prepend(qForm);
+            // 멀티파트 폼 구성하기
+            const formData = new FormData();
+            formData.append('attach', pngBlob, 'frame.png');
 
-            // 5. AJAX를 사용해 서버의 '/ai1/chat-model' API로 비동기 요청을 보냄
-            $.ajax({
-                url:'/ai1/chat-model',
-                data:{'question':question},
-                // 6. 요청이 성공하면, 서버로부터 받은 결과(result)를 display 함수로 전달
-                success:(result)=>{
-                    this.display(result)
-
-                }
+            // AJAX 요청
+            const response = await fetch('${adminserver}aimsg2', {
+                method: "post",
+                headers: {
+                    'Accept': 'application/json'
+                },
+                body: formData
             });
-        },
-        /**
-         * 서버로부터 받은 AI의 답변을 화면에 표시하는 함수.
-         * @param {string} result - 서버에서 전달받은 AI의 응답 메시지
-         */
-        display:function(result){
-            // 1. AI의 답변을 받았으므로 로딩 스피너를 다시 숨김
-            $('#spinner').css('visibility','hidden');
 
-            console.log(result);
-            // 2. AI의 답변을 화면에 표시할 HTML 폼을 생성. <pre> 태그를 사용해 줄바꿈 등 서식을 유지.
-            let aForm = `
-          <div class="media border p-3">
-            <div class="media-body">
-              <h6>GPT4 </h6>
-              <p><pre>`+result+`</pre></p>
-            </div>a
-            <img src="/image/assistant.png" alt="John Doe" class="ml-3 mt-3 rounded-circle" style="width:60px;">
-          </div>
-    `;
-            // 3. 생성된 답변 폼을 #result 영역의 맨 위에 추가
-            $('#result').prepend(aForm);
+            if(response.ok){
+                alert('Success');
+            }else{
+                alert('Fail');
+            }
+
+
         }
-
     }
 
-    // HTML 문서가 모두 로드된 후 ai1.init() 함수를 실행하여 스크립트를 초기화
     $(()=>{
-        ai1.init();
+        ai2.init();
     });
-
 </script>
 
 
-<!-- 메인 콘텐츠 영역 -->
 <div class="col-sm-10">
-    <h2>Spring AI 1 Chat Model</h2>
-    <div class="row">
-        <!-- 질문 입력 영역 -->
-        <div class="col-sm-8">
-            <textarea id="question" class="form-control">Spring AI에 대해 300자 이내로 설명해줘</textarea>
-        </div>
-        <!-- 전송 버튼 -->
-        <div class="col-sm-2">
-            <button type="button" class="btn btn-primary" id="send">Send</button>
-        </div>
-        <!-- 로딩 상태 표시 영역 -->
-        <div class="col-sm-2">
-            <button class="btn btn-primary" disabled >
-                <span class="spinner-border spinner-border-sm" id="spinner"></span>
-                Loading..
-            </button>
-        </div>
-    </div>
+    <h2>Spring AI Center</h2>
 
-    <!-- 질문과 답변이 표시될 결과 창 -->
-    <div id="result" class="container p-3 my-3 border" style="overflow: auto;width:auto;height: 300px;">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="row">
+                <div class="col-sm-2">
+                    <button class="btn btn-primary" id="send_btn">
+                        Send
+                    </button>
+                </div>
+            </div>
+            <div class="container p-3 my-3 border" style="overflow: auto;width:auto;height: 300px;">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <video id="video" src="" alt="" height="200" autoplay />
+                    </div>
+                    <div class="col-sm-6" id="capture">
+                    </div>
+                </div>
+            </div>
+        </div>
 
     </div>
 

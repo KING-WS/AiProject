@@ -2,6 +2,7 @@ package edu.sm.controller;
 
 
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -11,10 +12,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/springaiTest")
 public class SpringAITestController {
 
+    @Value("${app.url.adminserver}")
+    String adminserver;
+
     String dir="springaiTest/";
 
     @RequestMapping("")
     public String main(Model model) {
+        model.addAttribute("adminserver",adminserver);
         model.addAttribute("center",dir+"center");
         model.addAttribute("left",dir+"left");
         return "index";
@@ -28,6 +33,7 @@ public class SpringAITestController {
     }
     @RequestMapping("/ai2")
     public String ai2(Model model) {
+        model.addAttribute("adminserver",adminserver);
         model.addAttribute("left",dir+"left");
         model.addAttribute("center",dir+"ai2");
         return "index";
