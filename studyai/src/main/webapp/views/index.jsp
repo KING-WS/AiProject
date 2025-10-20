@@ -136,7 +136,7 @@
         </ul>
         <ul class="navbar-nav">
             <li class="nav-item">
-                <a class="nav-link" href="<c:url value="/springaiTest"/>">SrpingAiTest</a>
+                <a class="nav-link" href="<c:url value="/springaiTest"/>">SpringAiTest</a>
             </li>
         </ul>
     </div>
