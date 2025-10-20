@@ -29,7 +29,7 @@ CREATE TABLE time_block (
                             FOREIGN KEY (study_plan_id) REFERENCES study_plan(id) ON DELETE CASCADE
 );
 
-
+-- 순공타이머 테이블
 CREATE TABLE STUDY_LOG (
                            id SERIAL PRIMARY KEY,
                            start_time TIMESTAMP NOT NULL,
