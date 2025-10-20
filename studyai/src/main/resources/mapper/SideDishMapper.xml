@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="edu.sm.app.repository.SideDishRepository">
+
+    <insert id="insert" parameterType="edu.sm.app.dto.SideDish" useGeneratedKeys="true" keyProperty="sideDishId">
+        INSERT INTO side_dish (side_dish_name, price, description, is_available)
+        VALUES (#{sideDishName}, #{price}, #{description}, #{isAvailable})
+    </insert>
+
+    <update id="update" parameterType="edu.sm.app.dto.SideDish">
+        UPDATE side_dish SET
+            side_dish_name = #{sideDishName},
+            price = #{price},
+            description = #{description},
+            is_available = #{isAvailable},
+            updated_at = CURRENT_TIMESTAMP
+        WHERE side_dish_id = #{sideDishId}
+    </update>
+
+    <delete id="delete" parameterType="int">
+        DELETE FROM side_dish WHERE side_dish_id = #{sideDishId}
+    </delete>
+
+    <select id="select" parameterType="int" resultType="edu.sm.app.dto.SideDish">
+        SELECT side_dish_id, side_dish_name, price, description, is_available,
+               created_at, updated_at, image_name
+        FROM side_dish
+        WHERE side_dish_id = #{sideDishId}
+    </select>
+
+    <select id="selectAll" resultType="edu.sm.app.dto.SideDish">
+        SELECT side_dish_id, side_dish_name, price, description, is_available,
+               created_at, updated_at, image_name
+        FROM side_dish
+        ORDER BY side_dish_id
+    </select>
+
+    <select id="selectAvailable" resultType="edu.sm.app.dto.SideDish">
+        SELECT side_dish_id, side_dish_name, price, description, is_available,
+               created_at, updated_at, image_name
+        FROM side_dish
+        WHERE is_available = true
+        ORDER BY side_dish_id
+    </select>
+
+</mapper>
