@@ -2,6 +2,8 @@ package edu.sm.app.dto;
 
 import lombok.Data;
 
+import java.util.List;
+
 @Data
 public class StudyPlan {
     private int id;
@@ -9,4 +11,5 @@ public class StudyPlan {
     private String start;
     private String end;
     private String type = "plan"; // 이벤트 타입을 구분하기 위한 필드
+    private List<TimeBlock> timeBlocks;
 }

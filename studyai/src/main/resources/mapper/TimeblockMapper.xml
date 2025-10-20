@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.sm.app.repository.TimeBlockRepository">
+
+    <resultMap id="timeBlockResultMap" type="edu.sm.app.dto.TimeBlock">
+        <id property="id" column="id"/>
+        <result property="studyPlanId" column="study_plan_id"/>
+        <result property="timeRange" column="time_range"/>
+        <result property="activity" column="activity"/>
+        <result property="goal" column="goal"/>
+    </resultMap>
+
+    <select id="findByStudyPlanId" resultMap="timeBlockResultMap" parameterType="int">
+        SELECT id, study_plan_id, time_range, activity, goal
+        FROM time_block
+        WHERE study_plan_id = #{id}
+    </select>
+
+    <select id="select" resultMap="timeBlockResultMap" parameterType="int">
+        SELECT id, study_plan_id, time_range, activity, goal
+        FROM time_block
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="timeBlockResultMap">
+        SELECT id, study_plan_id, time_range, activity, goal
+        FROM time_block
+    </select>
+
+    <insert id="insert" parameterType="edu.sm.app.dto.TimeBlock" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO time_block (study_plan_id, time_range, activity, goal)
+        VALUES (#{studyPlanId}, #{timeRange}, #{activity}, #{goal})
+    </insert>
+
+    <update id="update" parameterType="edu.sm.app.dto.TimeBlock">
+        UPDATE time_block
+        SET time_range = #{timeRange},
+            activity = #{activity},
+            goal = #{goal}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete" parameterType="int">
+        DELETE FROM time_block WHERE id = #{id}
+    </delete>
+
+</mapper>
