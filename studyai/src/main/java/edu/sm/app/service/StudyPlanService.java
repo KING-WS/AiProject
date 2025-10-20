@@ -1,11 +1,14 @@
 package edu.sm.app.service;
 
 import edu.sm.app.dto.StudyPlan;
+import edu.sm.app.dto.TimeBlock;
 import edu.sm.app.repository.StudyPlanRepository;
+import edu.sm.app.repository.TimeBlockRepository;
 import edu.sm.app.springai.service2.AiServiceBeanOutputConverter;
 import edu.sm.common.frame.SmService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -15,6 +18,7 @@ public class StudyPlanService implements SmService<StudyPlan, Integer> {
 
 
     private final StudyPlanRepository studyPlanRepository;
+    private final TimeBlockRepository timeBlockRepository;
     private final AiServiceBeanOutputConverter aiService; // AI 서비스 주입
 
     // AI를 통해 스터디 계획을 생성하고 DB에 저장하는 메소드
@@ -24,7 +28,8 @@ public class StudyPlanService implements SmService<StudyPlan, Integer> {
 
         // AI가 생성한 각 계획을 DB에 저장
         for (StudyPlan plan : plans) {
-            studyPlanRepository.insert(plan);
+            // register 메서드를 사용하여 StudyPlan과 TimeBlock을 함께 저장
+            register(plan);
         }
     }
 
@@ -34,8 +39,18 @@ public class StudyPlanService implements SmService<StudyPlan, Integer> {
     }
 
     @Override
+    @Transactional
     public void register(StudyPlan studyPlan) throws Exception {
+        // 1. StudyPlan을 먼저 저장하여 ID를 생성
         studyPlanRepository.insert(studyPlan);
+        
+        // 2. TimeBlock이 있다면 각각에 studyPlanId를 설정하고 저장
+        if (studyPlan.getTimeBlocks() != null && !studyPlan.getTimeBlocks().isEmpty()) {
+            for (TimeBlock timeBlock : studyPlan.getTimeBlocks()) {
+                timeBlock.setStudyPlanId(studyPlan.getId());
+                timeBlockRepository.insert(timeBlock);
+            }
+        }
     }
 
     @Override
