@@ -4,11 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4bcf3c8a-2f8e-4f25-b5c7-647cad5ccf3a" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules/studyai.main.iml" beforeDir="false" />
+    <list default="true" id="4bcf3c8a-2f8e-4f25-b5c7-647cad5ccf3a" name="Changes" comment="1020 scy+kws 1차 merge 정상작동 확인">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/studyai/src/main/java/edu/sm/controller/SpringAITestController.java" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/java/edu/sm/controller/SpringAITestController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/studyai/src/main/webapp/views/springaiTest/ai2.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/webapp/views/springaiTest/ai2.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -62,6 +60,7 @@
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
         <entry key="$PROJECT_DIR$" value="scy" />
+        <entry key="$PROJECT_DIR$" value="test1" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -89,6 +88,8 @@
   "keyToString": {
     "Gradle.C:/smjava/AiProject/studyai [bootRun].executor": "Run",
     "Gradle.C:/smjava/aiproject/studyai [clean].executor": "Run",
+    "Gradle.Download Sources.executor": "Run",
+    "Gradle.TimeBlockTest.executor": "Run",
     "Gradle.studyai [bootRun] (1).executor": "Run",
     "Gradle.studyai [bootRun].executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
@@ -113,7 +114,31 @@
     ]
   }
 }]]></component>
-  <component name="RunManager">
+  <component name="RunManager" selected="Gradle.studyai [bootRun]">
+    <configuration name="TimeBlockTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$/studyai" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;edu.sm.springai.TimeBlockTest&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
     <configuration name="studyai [bootRun]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -139,6 +164,8 @@
     <recent_temporary>
       <list>
         <item itemvalue="Gradle.studyai [bootRun]" />
+        <item itemvalue="Gradle.TimeBlockTest" />
+        <item itemvalue="Gradle.studyai [bootRun]" />
       </list>
     </recent_temporary>
   </component>
@@ -160,11 +187,41 @@
       <workItem from="1751336372921" duration="77000" />
       <workItem from="1760682200188" duration="23000" />
       <workItem from="1760919877640" duration="998000" />
-      <workItem from="1760927948130" duration="1426000" />
+      <workItem from="1760927948130" duration="10604000" />
     </task>
+    <task id="LOCAL-00001" summary="1020 카메라로 사용자 공부 감시 및 자동 스톱워치 기능 추가 완료">
+      <option name="closed" value="true" />
+      <created>1760939110851</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1760939110851</updated>
+    </task>
+    <task id="LOCAL-00002" summary="1020 scy+kws 1차 merge 정상작동 확인">
+      <option name="closed" value="true" />
+      <created>1760940387917</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1760940387917</updated>
+    </task>
+    <task id="LOCAL-00003" summary="1020 scy+kws 1차 merge 정상작동 확인">
+      <option name="closed" value="true" />
+      <created>1760940597091</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1760940597091</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="1020 카메라로 사용자 공부 감시 및 자동 스톱워치 기능 추가 완료" />
+    <MESSAGE value="1020 scy+kws 1차 merge 정상작동 확인" />
+    <option name="LAST_COMMIT_MESSAGE" value="1020 scy+kws 1차 merge 정상작동 확인" />
   </component>
 </project>

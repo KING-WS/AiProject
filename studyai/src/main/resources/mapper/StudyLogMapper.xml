@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.sm.app.repository.StudyLogRepository">
+
+    <insert id="insert" parameterType="edu.sm.app.dto.StudyLog">
+        INSERT INTO STUDY_LOG (start_time, end_time)
+        VALUES (#{startTime}, #{endTime})
+    </insert>
+
+    <select id="selectAll" resultType="edu.sm.app.dto.StudyLog">
+        SELECT
+            id,
+            start_time AS startTime,
+            end_time AS endTime
+        FROM STUDY_LOG
+        ORDER BY start_time DESC
+    </select>
+
+    <select id="select" parameterType="Integer" resultType="edu.sm.app.dto.StudyLog">
+        SELECT
+            id,
+            start_time AS startTime,
+            end_time AS endTime
+        FROM STUDY_LOG
+        WHERE id = #{id}
+    </select>
+
+    <update id="update" parameterType="edu.sm.app.dto.StudyLog">
+        UPDATE STUDY_LOG
+        SET start_time = #{startTime}, end_time = #{endTime}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete" parameterType="Integer">
+        DELETE FROM STUDY_LOG WHERE id = #{id}
+    </delete>
+
+</mapper>
