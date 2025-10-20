@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="edu.sm.app.repository.ToppingRepository">
+
+    <insert id="insert" parameterType="edu.sm.app.dto.Topping" useGeneratedKeys="true" keyProperty="toppingId">
+        INSERT INTO topping (topping_name, price, description, is_available)
+        VALUES (#{toppingName}, #{price}, #{description}, #{isAvailable})
+    </insert>
+
+    <update id="update" parameterType="edu.sm.app.dto.Topping">
+        UPDATE topping SET
+            topping_name = #{toppingName},
+            price = #{price},
+            description = #{description},
+            is_available = #{isAvailable},
+            updated_at = CURRENT_TIMESTAMP
+        WHERE topping_id = #{toppingId}
+    </update>
+
+    <delete id="delete" parameterType="int">
+        DELETE FROM topping WHERE topping_id = #{toppingId}
+    </delete>
+
+    <select id="select" parameterType="int" resultType="edu.sm.app.dto.Topping">
+        SELECT topping_id, topping_name, price, description, is_available,
+               created_at, updated_at, image_name
+        FROM topping
+        WHERE topping_id = #{toppingId}
+    </select>
+
+    <select id="selectAll" resultType="edu.sm.app.dto.Topping">
+        SELECT topping_id, topping_name, price, description, is_available,
+               created_at, updated_at, image_name
+        FROM topping
+        ORDER BY topping_id
+    </select>
+
+    <select id="selectAvailable" resultType="edu.sm.app.dto.Topping">
+        SELECT topping_id, topping_name, price, description, is_available,
+               created_at, updated_at, image_name
+        FROM topping
+        WHERE is_available = true
+        ORDER BY topping_id
+    </select>
+
+</mapper>

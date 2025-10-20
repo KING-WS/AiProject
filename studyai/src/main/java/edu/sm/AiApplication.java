@@ -4,10 +4,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class StudyaiApplication {
+public class AiApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(StudyaiApplication.class, args);
+        SpringApplication.run(AiApplication.class, args);
     }
 
 }
