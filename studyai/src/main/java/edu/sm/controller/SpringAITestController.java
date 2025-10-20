@@ -11,6 +11,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.List;
 
 @Controller
 @Slf4j
@@ -61,7 +64,9 @@ public class SpringAITestController {
     }
 
     @RequestMapping("/memo")
-    public String memo(Model model) {
+    public String memo(@RequestParam("id") Integer id, Model model) throws Exception {
+        StudyPlan studyPlan = studyPlanService.get(id);
+        model.addAttribute("studyPlan", studyPlan);
         model.addAttribute("left", dir + "left");
         model.addAttribute("center", dir + "memo");
         return "index";
