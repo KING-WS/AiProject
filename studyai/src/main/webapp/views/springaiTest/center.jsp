@@ -1,6 +1,14 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
+<style>
+    /* AI 플래너 버튼에 border-radius 적용 */
+    #start-voice-btn,
+    #generate-plan-btn {
+        border-radius: 0.25rem;
+    }
+</style>
+
 <script>
     // 캘린더 및 플래너 로직 통합 관리
     let ai2center = {
@@ -14,6 +22,7 @@
         display: function() {
             let calendarEl = document.getElementById('calendar');
             this.calendar = new FullCalendar.Calendar(calendarEl, {
+                locale: 'ko', // 언어를 한국어로 설정
                 timeZone: 'UTC',
                 initialView: 'dayGridMonth',
                 editable: true,
@@ -162,7 +171,7 @@
                         <input type="text" id="study-prompt" class="form-control" placeholder="예: 3일 안에 스프링 부트 마스터하기">
                         <div class="input-group-append">
                             <button id="start-voice-btn" class="btn btn-info">음성으로 입력</button>
-                            <button id="generate-plan-btn" class="btn btn-success">계획 생성</button>
+                            <button id="generate-plan-btn" class="btn btn-success ml-2">계획 생성</button>
                         </div>
                     </div>
                 </div>
@@ -170,18 +179,8 @@
         </div>
     </div>
 
-    <!-- 캘린더 UI -->
-    <div class="row">
-        <div class="col-md-10">
-            <div class="card">
-                <div class="card-header">
-                    <h3>캘린더</h3>
-                </div>
-                <div class="card-body">
-                    <div id="calendar"></div>
-                </div>
-            </div>
-        </div>
-    </div>
+    <!-- 캘린더 UI (구조 변경) -->
+    <div id="calendar"></div>
+
 </div>
 </div>

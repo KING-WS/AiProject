@@ -25,6 +25,7 @@
         const modalBody = document.getElementById('modalDetails');
 
         const calendar = new FullCalendar.Calendar(calendarEl, {
+            locale: 'ko', // 언어를 한국어로 설정
             themeSystem: 'bootstrap5',
             initialView: 'dayGridMonth',
             headerToolbar: {

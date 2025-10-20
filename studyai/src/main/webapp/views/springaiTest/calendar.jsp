@@ -9,6 +9,7 @@
         display:function(){
             let calendarEl = document.getElementById('calendar');
             let calendar = new FullCalendar.Calendar(calendarEl, {
+                locale: 'ko', // 언어를 한국어로 설정
                 timeZone: 'UTC',
                 initialView: 'dayGridMonth',
                 editable: true,
