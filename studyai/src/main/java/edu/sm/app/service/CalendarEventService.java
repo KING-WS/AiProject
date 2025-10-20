@@ -11,7 +11,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class CalendarService implements SmService<CalendarEvent, Integer> {
+public class CalendarEventService implements SmService<CalendarEvent, Integer> {
 
     final CalendarRepository calendarRepository;
 

@@ -1,7 +1,7 @@
 package edu.sm.controller;
 
 import edu.sm.app.dto.CalendarEvent;
-import edu.sm.app.service.CalendarService;
+import edu.sm.app.service.CalendarEventService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,7 +13,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class CalendarController {
 
-    private final CalendarService calendarService;
+    private final CalendarEventService calendarService;
 
     @GetMapping("/events")
     public List<CalendarEvent> getEvents() throws Exception {
