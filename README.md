@@ -52,4 +52,3 @@
 ---
 
 ## 📂 프로젝트 구조 (Project Structure)
-studyai ├── src │ ├── main │ │ ├── java/edu/sm/app │ │ │ ├── controller # API 엔드포인트 및 페이지 라우팅 │ │ │ ├── service # 비즈니스 로직 (AI 연동 포함) │ │ │ └── repository # 데이터베이스 접근 (MyBatis Mapper) │ │ ├── resources │ │ │ ├── static/js # 공용 JavaScript 파일 (pdf.js 등) │ │ │ ├── mapper # MyBatis XML 매퍼 │ │ │ ├── sql # DDL 스크립트 (calendar.sql) │ │ │ └── application.yml # Spring Boot 설정 │ │ └── webapp/views │ │ └── springaiTest │ │ ├── center.jsp # AI 스터디 플래너 (메인) │ │ ├── pdf.jsp # PDF 분석기 UI │ │ ├── ai2.jsp # 순공 타이머 UI │ │ └── left.jsp # 기능 선택 메뉴 │ └── test └── pom.xml
