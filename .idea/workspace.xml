@@ -4,15 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a9756088-3f1d-4001-bc34-ab4b97cece14" name="Changes" comment="1">
-      <change afterPath="$PROJECT_DIR$/.idea/sqldialects.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules/studyai.main.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/application-dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/resources/application-dev.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/sql/calendar.sql" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/resources/sql/calendar.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/webapp/views/index.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/webapp/views/index.jsp" afterDir="false" />
-    </list>
+    <list default="true" id="a9756088-3f1d-4001-bc34-ab4b97cece14" name="Changes" comment="11" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -66,9 +58,6 @@
   &quot;associatedIndex&quot;: 0
 }</component>
   <component name="ProjectId" id="34J5rvs19MGv9njiTwTKA8PNTnz" />
-  <component name="ProjectLevelVcsManager">
-    <ConfirmationsSetting value="1" id="Add" />
-  </component>
   <component name="ProjectViewState">
     <option name="showLibraryContents" value="true" />
   </component>
@@ -81,24 +70,19 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "dev",
+    "git-widget-placeholder": "jsh",
     "junie.onboarding.icon.badge.shown": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "IntelliLang.Configuration",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
     "to.speed.mode.migration.done": "true",
     "vue.rearranger.settings.migration": "true"
   },
   "keyToStringList": {
     "DatabaseDriversLRU": [
       "postgresql"
-    ],
-    "GitStage.ChangesTree.GroupingKeys": [
-      "directory",
-      "module",
-      "repository"
     ]
   }
 }]]></component>
@@ -155,8 +139,6 @@
       <option name="presentableId" value="Default" />
       <updated>1760919037018</updated>
       <workItem from="1760919038205" duration="114000" />
-      <workItem from="1761019337642" duration="2353000" />
-      <workItem from="1761025300719" duration="961000" />
     </task>
     <task id="LOCAL-00001" summary="1020 첫번째 CheckPoint">
       <option name="closed" value="true" />
@@ -166,55 +148,33 @@
       <option name="project" value="LOCAL" />
       <updated>1760942439453</updated>
     </task>
-    <task id="LOCAL-00002" summary="feat: dev브렌치하고 병합">
+    <task id="LOCAL-00002" summary="home 옆에 바로가기 창들 수정">
       <option name="closed" value="true" />
-      <created>1761014076510</created>
+      <created>1761009949569</created>
       <option name="number" value="00002" />
       <option name="presentableId" value="LOCAL-00002" />
       <option name="project" value="LOCAL" />
-      <updated>1761014076510</updated>
+      <updated>1761009949569</updated>
     </task>
-    <task id="LOCAL-00003" summary="feat: dev브렌치하고 병합">
+    <task id="LOCAL-00003" summary="11">
       <option name="closed" value="true" />
-      <created>1761014104047</created>
+      <created>1761026418771</created>
       <option name="number" value="00003" />
       <option name="presentableId" value="LOCAL-00003" />
       <option name="project" value="LOCAL" />
-      <updated>1761014104047</updated>
+      <updated>1761026418771</updated>
     </task>
-    <task id="LOCAL-00004" summary="feat: dev브렌치하고 병합">
-      <option name="closed" value="true" />
-      <created>1761021107786</created>
-      <option name="number" value="00004" />
-      <option name="presentableId" value="LOCAL-00004" />
-      <option name="project" value="LOCAL" />
-      <updated>1761021107786</updated>
-    </task>
-    <option name="localTasksCounter" value="5" />
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
-  <component name="Vcs.Log.Tabs.Properties">
-    <option name="TAB_STATES">
-      <map>
-        <entry key="MAIN">
-          <value>
-            <State />
-          </value>
-        </entry>
-      </map>
-    </option>
-  </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="1020" />
     <MESSAGE value="1020 첫번째 CheckPoint" />
-    <MESSAGE value="feat: dev브렌치하고 병합" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: dev브렌치하고 병합" />
-  </component>
-  <component name="XSLT-Support.FileAssociations.UIState">
-    <expand />
-    <select />
+    <MESSAGE value="home 옆에 바로가기 창들 수정" />
+    <MESSAGE value="11" />
+    <option name="LAST_COMMIT_MESSAGE" value="11" />
   </component>
 </project>
