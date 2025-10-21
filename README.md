@@ -52,3 +52,4 @@
 ---
 
 ## 📂 프로젝트 구조 (Project Structure)
+<img width="511" height="335" alt="image" src="https://github.com/user-attachments/assets/0eca5b32-b7ee-4a18-8dbe-4f897782e151" />
