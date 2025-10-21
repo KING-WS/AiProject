@@ -96,11 +96,11 @@
     <li class="nav-item">
         <a class="nav-link" href="#">REGISTER</a>
     </li>
-    <li class="nav-item">
-        <button class="btn btn-primary" disabled >
-            <span class="spinner-border spinner-border-sm" id="mainSpinner"></span>
-        </button>
-    </li>
+<%--    <li class="nav-item">--%>
+<%--        <button class="btn btn-primary" disabled >--%>
+<%--            <span class="spinner-border spinner-border-sm" id="mainSpinner"></span>--%>
+<%--        </button>--%>
+<%--    </li>--%>
 
 </ul>
 <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
