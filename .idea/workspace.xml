@@ -54,6 +54,14 @@
       </state>
     </system>
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Jsp File" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
@@ -63,6 +71,17 @@
     &quot;assignee&quot;: &quot;shinchangyoung&quot;
   }
 }</component>
+  <component name="GitHubPullRequestState"><![CDATA[{
+  "prStates": [
+    {
+      "id": {
+        "id": "PR_kwDOQEHMyM6uicts",
+        "number": 1
+      },
+      "lastSeen": 1760922368985
+    }
+  ]
+}]]></component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/KING-WS/AIProject.git&quot;,
@@ -74,6 +93,9 @@
   &quot;associatedIndex&quot;: 0
 }</component>
   <component name="ProjectId" id="34J5rvs19MGv9njiTwTKA8PNTnz" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="showLibraryContents" value="true" />
   </component>
@@ -86,7 +108,7 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "minwoo",
+    "git-widget-placeholder": "master",
     "junie.onboarding.icon.badge.shown": "true",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
@@ -100,6 +122,19 @@
     ]
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\AIProject\AIProject\studyai\src\main\resources\mapper" />
+      <recent name="C:\AIProject\AIProject\studyai\src\main\webapp\views\springaiTest" />
+      <recent name="C:\AIProject\AIProject\studyai" />
+      <recent name="C:\AIProject\AIProject\studyai\src\main\resources" />
+      <recent name="C:\AIProject\AIProject\studyai\src\main\java\edu" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="edu.sm.app.service" />
+      <recent name="edu.sm.app.repository" />
+    </key>
+  </component>
   <component name="RunManager" selected="Gradle.studyai [bootRun]">
     <configuration name="studyai [bootRun]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
@@ -162,15 +197,125 @@
       <option name="project" value="LOCAL" />
       <updated>1760942439453</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="feat: 병합">
+      <option name="closed" value="true" />
+      <created>1760953707129</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1760953707129</updated>
+    </task>
+    <task id="LOCAL-00003" summary="feat: 상세시간표기능수정, 시간오름차로 기능 추가&#10;상세시간표에서 시간 수정과 추가 방식의 기능을 수정하였음&#10;상세시간표에서 시간별로 해서 오름차순으로 기능을 추가">
+      <option name="closed" value="true" />
+      <created>1760956932094</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1760956932094</updated>
+    </task>
+    <task id="LOCAL-00004" summary="feat: 상세시간표기능추가 &#10;시간표를 수정혹 추가를 하게되면 오류 메시지를 뜨게하였음">
+      <option name="closed" value="true" />
+      <created>1760959075059</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1760959075059</updated>
+    </task>
+    <task id="LOCAL-00005" summary="feat: 상세시간표기능추가 &#10;시간표를 수정혹 추가를 하게되면 오류 메시지를 뜨게하였음">
+      <option name="closed" value="true" />
+      <created>1760959083159</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1760959083159</updated>
+    </task>
+    <task id="LOCAL-00006" summary="feat: calendar.jsp기능 수정&#10;캘린더 안에 있는 이벤트를 누르면 memo.jsp로 이동하게끔 변경">
+      <option name="closed" value="true" />
+      <created>1760959617843</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1760959617843</updated>
+    </task>
+    <task id="LOCAL-00007" summary="feat: 캘린더 ui 개선">
+      <option name="closed" value="true" />
+      <created>1760960699906</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1760960699906</updated>
+    </task>
+    <task id="LOCAL-00008" summary="feat: 캘린더 ui 개선">
+      <option name="closed" value="true" />
+      <created>1760960906044</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1760960906044</updated>
+    </task>
+    <task id="LOCAL-00009" summary="feat: 병합5">
+      <option name="closed" value="true" />
+      <created>1760961293296</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1760961293296</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="origin/scy" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="1020" />
     <MESSAGE value="1020 첫번째 CheckPoint" />
-    <option name="LAST_COMMIT_MESSAGE" value="1020 첫번째 CheckPoint" />
+    <MESSAGE value="feat: 병합" />
+    <MESSAGE value="feat: 상세시간표기능수정, 시간오름차로 기능 추가&#10;상세시간표에서 시간 수정과 추가 방식의 기능을 수정하였음&#10;상세시간표에서 시간별로 해서 오름차순으로 기능을 추가" />
+    <MESSAGE value="feat: 상세시간표기능추가 &#10;시간표를 수정혹 추가를 하게되면 오류 메시지를 뜨게하였음" />
+    <MESSAGE value="feat: calendar.jsp기능 수정&#10;캘린더 안에 있는 이벤트를 누르면 memo.jsp로 이동하게끔 변경" />
+    <MESSAGE value="feat: 캘린더 ui 개선" />
+    <MESSAGE value="feat: 병합5" />
+    <option name="LAST_COMMIT_MESSAGE" value="feat: 병합5" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/studyai/src/main/java/edu/sm/controller/SpringAITestController.java</url>
+          <line>138</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-field">
+          <url>file://$PROJECT_DIR$/studyai/src/main/java/edu/sm/app/dto/StudyPlan.java</url>
+          <line>8</line>
+          <properties field="id" class="edu.sm.app.dto.StudyPlan" />
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>
