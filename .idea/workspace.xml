@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4bcf3c8a-2f8e-4f25-b5c7-647cad5ccf3a" name="Changes" comment="1020 학습시간 캘린더 클릭 이벤트 추가&#10;학습시간 및 횟수 확인가능">
-      <change afterPath="$PROJECT_DIR$/.idea/modules/studyai.test.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+    <list default="true" id="4bcf3c8a-2f8e-4f25-b5c7-647cad5ccf3a" name="Changes" comment="1020 1차 전체 merge 완성본">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -22,9 +20,6 @@
   <component name="ExternalProjectsManager">
     <system id="GRADLE">
       <state>
-        <task path="$PROJECT_DIR$/studyai">
-          <activation />
-        </task>
         <task path="$PROJECT_DIR$/studyai">
           <activation />
         </task>
@@ -54,12 +49,11 @@
     </system>
   </component>
   <component name="Git.Merge.Settings">
-    <option name="BRANCH" value="origin/minwoo" />
+    <option name="BRANCH" value="origin/dev" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="scy" />
         <entry key="$PROJECT_DIR$" value="test1" />
       </map>
     </option>
@@ -84,37 +78,37 @@
   <component name="ProjectViewState">
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Gradle.C:/smjava/AiProject/studyai [bootRun].executor": "Run",
-    "Gradle.C:/smjava/aiproject/studyai [clean].executor": "Run",
-    "Gradle.Download Sources.executor": "Run",
-    "Gradle.TimeBlockTest.executor": "Run",
-    "Gradle.studyai [bootRun] (1).executor": "Run",
-    "Gradle.studyai [bootRun].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "deletionFromPopupRequiresConfirmation": "false",
-    "git-widget-placeholder": "kws",
-    "junie.onboarding.icon.badge.shown": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "File.Encoding",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Gradle.C:/smjava/AiProject/studyai [bootRun].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.C:/smjava/aiproject/studyai [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Download Sources.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.TimeBlockTest.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.studyai [bootRun] (1).executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.studyai [bootRun].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;deletionFromPopupRequiresConfirmation&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;kws&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;File.Encoding&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "DatabaseDriversLRU": [
-      "postgresql"
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;postgresql&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="Gradle.studyai [bootRun]">
     <configuration name="TimeBlockTest" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
@@ -220,7 +214,8 @@
       <workItem from="1751336372921" duration="77000" />
       <workItem from="1760682200188" duration="23000" />
       <workItem from="1760919877640" duration="998000" />
-      <workItem from="1760927948130" duration="14836000" />
+      <workItem from="1760927948130" duration="16553000" />
+      <workItem from="1761006907347" duration="3250000" />
     </task>
     <task id="LOCAL-00001" summary="1020 카메라로 사용자 공부 감시 및 자동 스톱워치 기능 추가 완료">
       <option name="closed" value="true" />
@@ -262,7 +257,23 @@
       <option name="project" value="LOCAL" />
       <updated>1760951980743</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="1020 학습시간 캘린더 클릭 이벤트 추가&#10;학습시간 및 횟수 확인가능">
+      <option name="closed" value="true" />
+      <created>1760953920378</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1760953920378</updated>
+    </task>
+    <task id="LOCAL-00007" summary="1020 1차 전체 merge 완성본">
+      <option name="closed" value="true" />
+      <created>1760954376195</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1760954376195</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -273,6 +284,7 @@
     <MESSAGE value="1020 scy+kws 1차 merge 정상작동 확인" />
     <MESSAGE value="1020 학습 시간 저장 및 캘린더 기능 구현&#10;시간 저장 시 시간 초기화&#10;학습캘린더에 자동 추가" />
     <MESSAGE value="1020 학습시간 캘린더 클릭 이벤트 추가&#10;학습시간 및 횟수 확인가능" />
-    <option name="LAST_COMMIT_MESSAGE" value="1020 학습시간 캘린더 클릭 이벤트 추가&#10;학습시간 및 횟수 확인가능" />
+    <MESSAGE value="1020 1차 전체 merge 완성본" />
+    <option name="LAST_COMMIT_MESSAGE" value="1020 1차 전체 merge 완성본" />
   </component>
 </project>
