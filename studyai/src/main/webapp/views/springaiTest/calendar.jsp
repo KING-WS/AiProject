@@ -55,26 +55,12 @@
                     }
                 ],
 
-                // 2. 일정 생성 (기존과 동일)
+                // 2. 날짜 클릭 시 add.jsp로 이동
                 select: function(info) {
-                    let title = prompt('일정 제목을 입력하세요:');
-                    if (title) {
-                        $.ajax({
-                            url: '/api/events',
-                            type: 'POST',
-                            contentType: 'application/json',
-                            data: JSON.stringify({
-                                title: title,
-                                start: info.startStr,
-                                end: info.endStr
-                            }),
-                            success: function() {
-                                calendar.refetchEvents();
-                            }
-                        });
+                    if (confirm("일정을 추가 하시겠습니까?")) {
+                        window.location.href = '/springaiTest/add?start=' + info.startStr + '&end=' + info.endStr;
                     }
                 }
-                // 3. eventClick 핸들러는 제거하고 eventDataTransform으로 대체함
             });
             calendar.render();
         }
