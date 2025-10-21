@@ -24,6 +24,10 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.core.type.TypeReference;
+
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Map;
 
@@ -51,6 +55,59 @@ public class SpringAITestController {
         model.addAttribute("center",dir+"center");
         model.addAttribute("left",dir+"left");
         return "index";
+    }
+
+    // 일정 추가 페이지로 이동
+    @RequestMapping("/add")
+    public String add(@RequestParam("start") String start, @RequestParam("end") String end, Model model) {
+        // FullCalendar의 end는 exclusive이므로, 사용자에게 보여주기 전에 하루를 빼줍니다.
+        LocalDate endDate = LocalDate.parse(end).minusDays(1);
+
+        model.addAttribute("start", start);
+        model.addAttribute("end", endDate.toString());
+        model.addAttribute("left", dir + "left");
+        model.addAttribute("center", dir + "add");
+        return "index";
+    }
+
+    // 새 일정 저장 (StudyPlan과 TimeBlock 함께 생성)
+    @PostMapping("/addEvent")
+    public String addEvent(StudyPlan studyPlan, 
+                          @RequestParam(value = "timeBlocksData", required = false) String timeBlocksData,
+                          RedirectAttributes redirectAttributes) {
+        try {
+            // StudyPlan을 먼저 저장하여 ID를 생성
+            studyPlanService.register(studyPlan);
+            
+            // 시간표 데이터가 있으면 TimeBlock들을 생성
+            if (timeBlocksData != null && !timeBlocksData.trim().isEmpty()) {
+                try {
+                    // JSON 문자열을 파싱하여 TimeBlock 리스트 생성
+                    ObjectMapper mapper = new ObjectMapper();
+                    TypeReference<java.util.List<java.util.Map<String, Object>>> typeRef = 
+                        new TypeReference<java.util.List<java.util.Map<String, Object>>>() {};
+                    java.util.List<java.util.Map<String, Object>> timeBlocksList = mapper.readValue(timeBlocksData, typeRef);
+                    
+                    for (java.util.Map<String, Object> timeBlockData : timeBlocksList) {
+                        TimeBlock timeBlock = new TimeBlock();
+                        timeBlock.setStudyPlanId(studyPlan.getId());
+                        timeBlock.setTimeRange((String) timeBlockData.get("timeRange"));
+                        timeBlock.setActivity((String) timeBlockData.get("activity"));
+                        timeBlock.setGoal((String) timeBlockData.get("goal"));
+                        
+                        timeBlockService.register(timeBlock);
+                    }
+                } catch (Exception jsonException) {
+                    log.warn("시간표 데이터 파싱 중 오류 발생, StudyPlan만 저장됨: {}", jsonException.getMessage());
+                }
+            }
+            
+            return "redirect:/springaiTest";
+        } catch (Exception e) {
+            log.error("일정 추가 중 오류 발생", e);
+            redirectAttributes.addFlashAttribute("errorMessage", "일정 추가 중 오류가 발생했습니다: " + e.getMessage());
+            return "redirect:/springaiTest";
+        }
     }
 
     @PostMapping("/saveStudy")

@@ -54,7 +54,28 @@
       </state>
     </system>
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+        <option value="Jsp File" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
+    <excluded-from-favorite>
+      <branch-storage>
+        <map>
+          <entry type="LOCAL">
+            <value>
+              <list>
+                <branch-info repo="$PROJECT_DIR$" source="master" />
+              </list>
+            </value>
+          </entry>
+        </map>
+      </branch-storage>
+    </excluded-from-favorite>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -74,6 +95,9 @@
   &quot;associatedIndex&quot;: 0
 }</component>
   <component name="ProjectId" id="34J5rvs19MGv9njiTwTKA8PNTnz" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="showLibraryContents" value="true" />
   </component>
@@ -86,8 +110,11 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "minwoo",
+    "git-widget-placeholder": "scy",
     "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "C:/AIProject/AIProject",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "settings.editor.selected.configurable": "preferences.pluginManager",
@@ -97,6 +124,11 @@
   "keyToStringList": {
     "DatabaseDriversLRU": [
       "postgresql"
+    ],
+    "GitStage.ChangesTree.GroupingKeys": [
+      "directory",
+      "module",
+      "repository"
     ]
   }
 }]]></component>
@@ -162,15 +194,53 @@
       <option name="project" value="LOCAL" />
       <updated>1760942439453</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="1021">
+      <option name="closed" value="true" />
+      <created>1761007200454</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1761007200454</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="1020" />
     <MESSAGE value="1020 첫번째 CheckPoint" />
-    <option name="LAST_COMMIT_MESSAGE" value="1020 첫번째 CheckPoint" />
+    <MESSAGE value="feat: 병합" />
+    <MESSAGE value="feat: 상세시간표기능수정, 시간오름차로 기능 추가&#10;상세시간표에서 시간 수정과 추가 방식의 기능을 수정하였음&#10;상세시간표에서 시간별로 해서 오름차순으로 기능을 추가" />
+    <MESSAGE value="feat: 상세시간표기능추가 &#10;시간표를 수정혹 추가를 하게되면 오류 메시지를 뜨게하였음" />
+    <MESSAGE value="feat: calendar.jsp기능 수정&#10;캘린더 안에 있는 이벤트를 누르면 memo.jsp로 이동하게끔 변경" />
+    <MESSAGE value="feat: 캘린더 ui 개선" />
+    <MESSAGE value="feat: 병합5" />
+    <MESSAGE value="1021" />
+    <option name="LAST_COMMIT_MESSAGE" value="1021" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-field">
+          <url>file://$PROJECT_DIR$/studyai/src/main/java/edu/sm/app/dto/StudyPlan.java</url>
+          <line>8</line>
+          <properties field="id" class="edu.sm.app.dto.StudyPlan" />
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>
