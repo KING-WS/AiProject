@@ -1,5 +1,4 @@
-drop table  calendar_events;
-drop table  calendar_plan
+
 -- 달력이벤트 추가테이블
 -- ai를 사용하지 않는거
 CREATE TABLE calendar_events (

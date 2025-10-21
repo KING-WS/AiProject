@@ -9,4 +9,5 @@ public class CalendarEvent {
     private String start;
     private String end;
     private String type = "event"; // 이벤트 타입을 구분하기 위한 필드
+    private Integer studyPlanId; // StudyPlan의 ID를 저장할 필드
 }
