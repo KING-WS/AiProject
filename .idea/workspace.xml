@@ -87,7 +87,7 @@
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "settings.editor.selected.configurable": "IntelliLang.Configuration",
     "to.speed.mode.migration.done": "true",
     "vue.rearranger.settings.migration": "true"
   },
@@ -155,7 +155,8 @@
       <option name="presentableId" value="Default" />
       <updated>1760919037018</updated>
       <workItem from="1760919038205" duration="114000" />
-      <workItem from="1761019337642" duration="1498000" />
+      <workItem from="1761019337642" duration="2353000" />
+      <workItem from="1761025300719" duration="961000" />
     </task>
     <task id="LOCAL-00001" summary="1020 첫번째 CheckPoint">
       <option name="closed" value="true" />
@@ -181,7 +182,15 @@
       <option name="project" value="LOCAL" />
       <updated>1761014104047</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="feat: dev브렌치하고 병합">
+      <option name="closed" value="true" />
+      <created>1761021107786</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1761021107786</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -203,5 +212,9 @@
     <MESSAGE value="1020 첫번째 CheckPoint" />
     <MESSAGE value="feat: dev브렌치하고 병합" />
     <option name="LAST_COMMIT_MESSAGE" value="feat: dev브렌치하고 병합" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>
