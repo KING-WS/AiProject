@@ -1,6 +1,6 @@
 # Spring AI 기반 AI 스터디 애플리케이션
 
-> Spring AI 프레임워크를 활용, 학습 효율을 극대화하는 지능형 스터디 지원 웹 애플리케이션임.
+> Spring AI 프레임워크를 활용, 학습 효율을 극대화하는 지능형 스터디 지원 웹 애플리케이션.
 
 ---
 
@@ -60,3 +60,8 @@
 
 ## 📂 프로젝트 구조
 <img width="511" height="335" alt="image" src="https://github.com/user-attachments/assets/0eca5b32-b7ee-4a18-8dbe-4f897782e151" />
+
+## 화면 기능
+main화면 
+![image.png](attachment:41d4e767-896d-4069-9c65-331c9f9b29d8:image.png)
+
