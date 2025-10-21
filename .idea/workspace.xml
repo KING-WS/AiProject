@@ -4,14 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a9756088-3f1d-4001-bc34-ab4b97cece14" name="Changes" comment="1020 첫번째 CheckPoint">
+    <list default="true" id="a9756088-3f1d-4001-bc34-ab4b97cece14" name="Changes" comment="1">
+      <change afterPath="$PROJECT_DIR$/.idea/sqldialects.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules/studyai.main.iml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/java/edu/sm/app/springai/service3/PdfService.java" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/java/edu/sm/app/springai/service3/PdfService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/java/edu/sm/controller/SpringAITestController.java" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/java/edu/sm/controller/SpringAITestController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/pdf_uploads/fb2ddfe9-9500-4443-aaef-794fd8e7d978.pdf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/static/js/pdf.js" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/resources/static/js/pdf.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/application-dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/resources/application-dev.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/sql/calendar.sql" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/resources/sql/calendar.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/studyai/src/main/webapp/views/index.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/webapp/views/index.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -36,17 +36,6 @@
                 <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
                 <item name="studyai" type="f1a62948:ProjectNode" />
               </path>
-              <path>
-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
-                <item name="studyai" type="f1a62948:ProjectNode" />
-                <item name="Tasks" type="e4a08cd1:TasksNode" />
-              </path>
-              <path>
-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
-                <item name="studyai" type="f1a62948:ProjectNode" />
-                <item name="Tasks" type="e4a08cd1:TasksNode" />
-                <item name="application" type="c8890929:TasksNode$1" />
-              </path>
             </expand>
             <select />
           </tree_state>
@@ -54,28 +43,10 @@
       </state>
     </system>
   </component>
-  <component name="FileTemplateManagerImpl">
-    <option name="RECENT_TEMPLATES">
-      <list>
-        <option value="Class" />
-        <option value="Jsp File" />
-      </list>
-    </option>
+  <component name="Git.Merge.Settings">
+    <option name="BRANCH" value="origin/dev" />
   </component>
   <component name="Git.Settings">
-    <excluded-from-favorite>
-      <branch-storage>
-        <map>
-          <entry type="LOCAL">
-            <value>
-              <list>
-                <branch-info repo="$PROJECT_DIR$" source="master" />
-              </list>
-            </value>
-          </entry>
-        </map>
-      </branch-storage>
-    </excluded-from-favorite>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
@@ -110,9 +81,8 @@
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;scy&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Merging dev&quot;,
     &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/AIProject/AIProject&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
@@ -124,11 +94,6 @@
   &quot;keyToStringList&quot;: {
     &quot;DatabaseDriversLRU&quot;: [
       &quot;postgresql&quot;
-    ],
-    &quot;GitStage.ChangesTree.GroupingKeys&quot;: [
-      &quot;directory&quot;,
-      &quot;module&quot;,
-      &quot;repository&quot;
     ]
   }
 }</component>
@@ -194,15 +159,7 @@
       <option name="project" value="LOCAL" />
       <updated>1760942439453</updated>
     </task>
-    <task id="LOCAL-00002" summary="1021">
-      <option name="closed" value="true" />
-      <created>1761007200454</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1761007200454</updated>
-    </task>
-    <option name="localTasksCounter" value="3" />
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -222,25 +179,6 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="1020" />
     <MESSAGE value="1020 첫번째 CheckPoint" />
-    <MESSAGE value="feat: 병합" />
-    <MESSAGE value="feat: 상세시간표기능수정, 시간오름차로 기능 추가&#10;상세시간표에서 시간 수정과 추가 방식의 기능을 수정하였음&#10;상세시간표에서 시간별로 해서 오름차순으로 기능을 추가" />
-    <MESSAGE value="feat: 상세시간표기능추가 &#10;시간표를 수정혹 추가를 하게되면 오류 메시지를 뜨게하였음" />
-    <MESSAGE value="feat: calendar.jsp기능 수정&#10;캘린더 안에 있는 이벤트를 누르면 memo.jsp로 이동하게끔 변경" />
-    <MESSAGE value="feat: 캘린더 ui 개선" />
-    <MESSAGE value="feat: 병합5" />
-    <MESSAGE value="1021" />
-    <option name="LAST_COMMIT_MESSAGE" value="1021" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-field">
-          <url>file://$PROJECT_DIR$/studyai/src/main/java/edu/sm/app/dto/StudyPlan.java</url>
-          <line>8</line>
-          <properties field="id" class="edu.sm.app.dto.StudyPlan" />
-          <option name="timeStamp" value="2" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
+    <option name="LAST_COMMIT_MESSAGE" value="1020 첫번째 CheckPoint" />
   </component>
 </project>
