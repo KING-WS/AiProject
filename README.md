@@ -62,6 +62,28 @@
 <img width="511" height="335" alt="image" src="https://github.com/user-attachments/assets/0eca5b32-b7ee-4a18-8dbe-4f897782e151" />
 
 ## 화면 기능
-main화면 
-![image.png](attachment:41d4e767-896d-4069-9c65-331c9f9b29d8:image.png)
+<img width="1900" height="895" alt="image" src="https://github.com/user-attachments/assets/3a454bb2-d298-40e9-a883-85605454e41b" />
+
+## 캘린더 AI
+<img width="1900" height="895" alt="image" src="https://github.com/user-attachments/assets/caed541e-b534-4400-96fb-89ac3d0cb78f" />
+
+상세시간표
+<img width="1892" height="816" alt="image" src="https://github.com/user-attachments/assets/0fedbde7-2df5-4cb1-aaa6-89c2efcdd929" />
+
+## 파일분석하기
+요약
+<img width="1917" height="511" alt="image" src="https://github.com/user-attachments/assets/338b87c0-98fd-49e6-a992-86fa65efa09f" />
+퀴즈생성
+<img width="1903" height="657" alt="image" src="https://github.com/user-attachments/assets/837fbda2-8687-43a7-9a49-b4ac32ca115c" />
+질의응답
+<img width="1904" height="711" alt="image" src="https://github.com/user-attachments/assets/501f6337-fd5e-45f5-8dbb-38d67b701dcb" />
+
+## 순공터이머
+<img width="1903" height="649" alt="image" src="https://github.com/user-attachments/assets/eafb58f6-79ba-4a29-97ff-04c68e3ee8d9" />
+
+<img width="1904" height="652" alt="image" src="https://github.com/user-attachments/assets/ffba9351-ccbb-4831-8bd5-9a09249998dd" />
+
+<img width="1919" height="711" alt="image" src="https://github.com/user-attachments/assets/af288869-edc6-4f88-8fc5-4a979f02e05d" />
+
+
 
