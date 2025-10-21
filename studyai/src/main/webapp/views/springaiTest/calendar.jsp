@@ -9,82 +9,56 @@
         display:function(){
             let calendarEl = document.getElementById('calendar');
             let calendar = new FullCalendar.Calendar(calendarEl, {
+                locale: 'ko', // 언어를 한국어로 설정
                 timeZone: 'UTC',
                 initialView: 'dayGridMonth',
                 editable: true,
                 selectable: true,
 
-                // 1. 여러 이벤트 소스 통합
+                // 1. 여러 이벤트 소스 통합 및 URL 설정
                 eventSources: [
                     {
                         url: '/api/events', // 직접 추가한 일반 일정
                         color: '#3788d8',   // 파란색 계열
-                        textColor: 'white'
+                        textColor: 'white',
+                        eventDataTransform: function(event) {
+                            // FullCalendar의 end 날짜는 exclusive이므로, 표시에 하루를 더해줍니다.
+                            let adjustedEnd = event.end;
+                            if (event.end) {
+                                const endDate = new Date(event.end);
+                                endDate.setDate(endDate.getDate() + 1);
+                                adjustedEnd = endDate.toISOString().split('T')[0];
+                            }
+                            return {
+                                ...event,
+                                end: adjustedEnd,
+                                url: '/springaiTest/calendermemo?id=' + event.id // 상세 페이지로 이동할 URL
+                            };
+                        }
                     },
                     {
                         url: '/api/study-plans', // AI가 생성한 스터디 플랜
                         color: '#28a745',   // 녹색 계열
-                        textColor: 'white'
+                        textColor: 'white',
+                        eventDataTransform: function(plan) {
+                            // FullCalendar의 end 날짜는 exclusive이므로, 표시에 하루를 더해줍니다.
+                            const endDate = new Date(plan.end);
+                            endDate.setDate(endDate.getDate() + 1);
+                            const adjustedEnd = endDate.toISOString().split('T')[0];
+
+                            return {
+                                ...plan,
+                                end: adjustedEnd,
+                                url: '/springaiTest/memo?id=' + plan.id // 상세 페이지로 이동할 URL
+                            };
+                        }
                     }
                 ],
 
-                // 2. 일정 생성 (기존과 동일)
+                // 2. 날짜 클릭 시 add.jsp로 이동
                 select: function(info) {
-                    let title = prompt('일정 제목을 입력하세요:');
-                    if (title) {
-                        $.ajax({
-                            url: '/api/events',
-                            type: 'POST',
-                            contentType: 'application/json',
-                            data: JSON.stringify({
-                                title: title,
-                                start: info.startStr,
-                                end: info.endStr
-                            }),
-                            success: function() {
-                                calendar.refetchEvents();
-                            }
-                        });
-                    }
-                },
-
-                // 3. 이벤트 클릭 핸들러 수정
-                eventClick: function(info) {
-                    // 이벤트 타입을 확인 (DTO에 추가한 type 필드 사용)
-                    if (info.event.extendedProps.type === 'plan') {
-                        // AI 스터디 플랜일 경우, 수정/삭제를 막고 알림만 표시
-                        alert("AI가 생성한 스터디 플랜입니다.\n제목: " + info.event.title);
-                        return; // 여기서 함수 종료
-                    }
-
-                    // 일반 일정일 경우, 기존의 수정/삭제 로직 수행
-                    if (confirm("'" + info.event.title + "' 일정을 삭제하시겠습니까?")) {
-                        $.ajax({
-                            url: '/api/events/' + info.event.id,
-                            type: 'DELETE',
-                            success: function() {
-                                alert('일정이 삭제되었습니다.');
-                                calendar.refetchEvents();
-                            }
-                        });
-                    } else {
-                        let newTitle = prompt("새로운 일정 제목을 입력하세요:", info.event.title);
-                        if (newTitle && newTitle !== info.event.title) {
-                            $.ajax({
-                                url: '/api/events/' + info.event.id,
-                                type: 'PUT',
-                                contentType: 'application/json',
-                                data: JSON.stringify({
-                                    title: newTitle,
-                                    start: info.event.startStr,
-                                    end: info.event.endStr
-                                }),
-                                success: function() {
-                                    alert('일정이 수정되었습니다.');
-                                    calendar.refetchEvents();
-                                }
-                            });
-                        }
+                    if (confirm("일정을 추가 하시겠습니까?")) {
+                        window.location.href = '/springaiTest/add?start=' + info.startStr + '&end=' + info.endStr;
                     }
                 }
             });

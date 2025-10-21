@@ -97,9 +97,7 @@
         <a class="nav-link" href="#">REGISTER</a>
     </li>
     <li class="nav-item">
-        <button class="btn btn-primary" disabled >
-            <span class="spinner-border spinner-border-sm" id="mainSpinner"></span>
-        </button>
+
     </li>
 
 </ul>
@@ -109,31 +107,7 @@
         <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="collapsibleNavbar">
-        <ul class="navbar-nav">
-            <li class="nav-item">
-                <a class="nav-link" href="<c:url value="/springai1"/>">SpringAi1</a>
-            </li>
-        </ul>
-        <ul class="navbar-nav">
-            <li class="nav-item">
-                <a class="nav-link" href="<c:url value="/springai2"/>">SpringAi2</a>
-            </li>
-        </ul>
-        <ul class="navbar-nav">
-            <li class="nav-item">
-                <a class="nav-link" href="<c:url value="/springai3"/>">SpringAi3</a>
-            </li>
-        </ul>
-        <ul class="navbar-nav">
-            <li class="nav-item">
-                <a class="nav-link" href="<c:url value="/springai4"/>">SpringAi4</a>
-            </li>
-        </ul>
-        <ul class="navbar-nav">
-            <li class="nav-item">
-                <a class="nav-link" href="<c:url value="/springai5"/>">SpringAi5</a>
-            </li>
-        </ul>
+
         <ul class="navbar-nav">
             <li class="nav-item">
                 <a class="nav-link" href="<c:url value="/springaiTest"/>">SpringAiTest</a>

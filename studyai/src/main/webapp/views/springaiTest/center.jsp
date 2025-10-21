@@ -1,6 +1,14 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
+<style>
+    /* AI 플래너 버튼에 border-radius 적용 */
+    #start-voice-btn,
+    #generate-plan-btn {
+        border-radius: 0.25rem;
+    }
+</style>
+
 <script>
     // 캘린더 및 플래너 로직 통합 관리
     let ai2center = {
@@ -14,6 +22,7 @@
         display: function() {
             let calendarEl = document.getElementById('calendar');
             this.calendar = new FullCalendar.Calendar(calendarEl, {
+                locale: 'ko', // 언어를 한국어로 설정
                 timeZone: 'UTC',
                 initialView: 'dayGridMonth',
                 editable: true,
@@ -24,11 +33,17 @@
                         url: '/api/events',
                         color: '#3788d8', // 일반 일정은 파란색
                         textColor: 'white',
-                        // CalendarEvent를 클릭하면 새로운 URL인 /calendar-detail 로 이동하도록 수정합니다.
+                        // CalendarEvent를 클릭하면 studyPlanId가 있으면 memo.jsp로, 없으면 calendar-detail로 이동하도록 수정합니다.
                         eventDataTransform: function(event) {
+                            let targetUrl;
+                            if (event.studyPlanId) {
+                                targetUrl = '/springaiTest/memo?id=' + event.studyPlanId;
+                            } else {
+                                targetUrl = '/springaiTest/calendar-detail?id=' + event.id + '&title=' + encodeURIComponent(event.title);
+                            }
                             return {
                                 ...event,
-                                url: '/springaiTest/calendar-detail?id=' + event.id + '&title=' + encodeURIComponent(event.title)
+                                url: targetUrl
                             };
                         }
                     },
@@ -51,23 +66,12 @@
                         }
                     }
                 ],
+                // 날짜 클릭 시 add.jsp로 이동
                 select: function(info) {
-                    let title = prompt('일정 제목을 입력하세요:');
-                    if (title) {
-                        const newEvent = { title: title, start: info.startStr, end: info.endStr };
-                        $.ajax({
-                            url: '/api/events',
-                            type: 'POST',
-                            contentType: 'application/json',
-                            data: JSON.stringify(newEvent),
-                            success: () => {
-                                // 성공 시, 모든 이벤트 소스를 다시 불러와 캘린더를 갱신합니다.
-                                this.calendar.refetchEvents();
-                            },
-                            error: () => alert('일정 추가 중 오류가 발생했습니다.')
-                        });
+                    if (confirm("일정을 추가 하시겠습니까?")) {
+                        window.location.href = '/springaiTest/add?start=' + info.startStr + '&end=' + info.endStr;
                     }
-                }.bind(this)
+                }
             });
             this.calendar.render();
         }
@@ -80,7 +84,7 @@
         $.ajaxSetup({ cache: false });
 
         ai2center.init();
-        
+
         $('#generate-plan-btn').click(() => {
             const prompt = $('#study-prompt').val();
             if (!prompt) {
@@ -120,7 +124,7 @@
             recognition.onspeechend = function() {
                 recognition.stop();
             };
-            
+
             recognition.onend = function() {
                 voiceBtn.text('음성으로 입력').prop('disabled', false);
             };
@@ -148,40 +152,40 @@
     });
 </script>
 <div class="col-10">
-<div class="container mt-4">
-    <!-- AI 스터디 플래너 UI -->
-    <div class="row mb-4">
-        <div class="col-md-10">
-            <div class="card">
-                <div class="card-header">
-                    <h3>AI 스터디 플래너</h3>
-                </div>
-                <div class="card-body">
-                    <p>AI에게 공부할 주제를 알려주면, 학습 계획을 세워 달력에 추가해줍니다.</p>
-                    <div class="input-group">
-                        <input type="text" id="study-prompt" class="form-control" placeholder="예: 3일 안에 스프링 부트 마스터하기">
-                        <div class="input-group-append">
-                            <button id="start-voice-btn" class="btn btn-info">음성으로 입력</button>
-                            <button id="generate-plan-btn" class="btn btn-success">계획 생성</button>
+    <div class="container mt-4">
+        <!-- 에러 메시지 표시 -->
+        <c:if test="${not empty errorMessage}">
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                ${errorMessage}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        </c:if>
+        
+        <!-- AI 스터디 플래너 UI -->
+        <div class="row mb-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>AI 스터디 플래너</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>AI에게 공부할 주제를 알려주면, 학습 계획을 세워 달력에 추가해줍니다.</p>
+                        <div class="input-group">
+                            <input type="text" id="study-prompt" class="form-control" placeholder="예: 3일 안에 스프링 부트 마스터하기">
+                            <div class="input-group-append">
+                                <button id="start-voice-btn" class="btn btn-info">음성으로 입력</button>
+                                <button id="generate-plan-btn" class="btn btn-success ml-2">계획 생성</button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- 캘린더 UI -->
-    <div class="row">
-        <div class="col-md-10">
-            <div class="card">
-                <div class="card-header">
-                    <h3>캘린더</h3>
-                </div>
-                <div class="card-body">
-                    <div id="calendar"></div>
-                </div>
-            </div>
-        </div>
+        <!-- 캘린더 UI (구조 변경) -->
+        <div id="calendar"></div>
+
     </div>
-</div>
 </div>

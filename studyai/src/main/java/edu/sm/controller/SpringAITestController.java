@@ -3,12 +3,11 @@ package edu.sm.controller;
 import edu.sm.app.dto.CalendarEvent;
 import edu.sm.app.dto.StudyPlan;
 import edu.sm.app.dto.TimeBlock;
+import edu.sm.app.exception.TimeBlockOverlapException;
 import edu.sm.app.service.CalendarEventService;
 import edu.sm.app.service.StudyPlanService;
 import edu.sm.app.service.TimeBlockService;
-import lombok.RequiredArgsConstructor;
 import edu.sm.app.springai.service3.PdfService;
-import lombok.RequiredArgsConstructor;
 import edu.sm.app.dto.StudyLog;
 import edu.sm.app.service.StudyLogService;
 import lombok.RequiredArgsConstructor;
@@ -17,20 +16,19 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
-
-import java.time.LocalDateTime;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.core.type.TypeReference;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Map;
 
 @Controller
@@ -57,6 +55,59 @@ public class SpringAITestController {
         model.addAttribute("center",dir+"center");
         model.addAttribute("left",dir+"left");
         return "index";
+    }
+
+    // 일정 추가 페이지로 이동
+    @RequestMapping("/add")
+    public String add(@RequestParam("start") String start, @RequestParam("end") String end, Model model) {
+        // FullCalendar의 end는 exclusive이므로, 사용자에게 보여주기 전에 하루를 빼줍니다.
+        LocalDate endDate = LocalDate.parse(end).minusDays(1);
+
+        model.addAttribute("start", start);
+        model.addAttribute("end", endDate.toString());
+        model.addAttribute("left", dir + "left");
+        model.addAttribute("center", dir + "add");
+        return "index";
+    }
+
+    // 새 일정 저장 (StudyPlan과 TimeBlock 함께 생성)
+    @PostMapping("/addEvent")
+    public String addEvent(StudyPlan studyPlan, 
+                          @RequestParam(value = "timeBlocksData", required = false) String timeBlocksData,
+                          RedirectAttributes redirectAttributes) {
+        try {
+            // StudyPlan을 먼저 저장하여 ID를 생성
+            studyPlanService.register(studyPlan);
+            
+            // 시간표 데이터가 있으면 TimeBlock들을 생성
+            if (timeBlocksData != null && !timeBlocksData.trim().isEmpty()) {
+                try {
+                    // JSON 문자열을 파싱하여 TimeBlock 리스트 생성
+                    ObjectMapper mapper = new ObjectMapper();
+                    TypeReference<java.util.List<java.util.Map<String, Object>>> typeRef = 
+                        new TypeReference<java.util.List<java.util.Map<String, Object>>>() {};
+                    java.util.List<java.util.Map<String, Object>> timeBlocksList = mapper.readValue(timeBlocksData, typeRef);
+                    
+                    for (java.util.Map<String, Object> timeBlockData : timeBlocksList) {
+                        TimeBlock timeBlock = new TimeBlock();
+                        timeBlock.setStudyPlanId(studyPlan.getId());
+                        timeBlock.setTimeRange((String) timeBlockData.get("timeRange"));
+                        timeBlock.setActivity((String) timeBlockData.get("activity"));
+                        timeBlock.setGoal((String) timeBlockData.get("goal"));
+                        
+                        timeBlockService.register(timeBlock);
+                    }
+                } catch (Exception jsonException) {
+                    log.warn("시간표 데이터 파싱 중 오류 발생, StudyPlan만 저장됨: {}", jsonException.getMessage());
+                }
+            }
+            
+            return "redirect:/springaiTest";
+        } catch (Exception e) {
+            log.error("일정 추가 중 오류 발생", e);
+            redirectAttributes.addFlashAttribute("errorMessage", "일정 추가 중 오류가 발생했습니다: " + e.getMessage());
+            return "redirect:/springaiTest";
+        }
     }
 
     @PostMapping("/saveStudy")
@@ -203,42 +254,40 @@ public class SpringAITestController {
         return "redirect:/springaiTest";
     }
 
-    // TimeBlock 추가
+    // TimeBlock 추가 (AJAX 처리)
     @PostMapping("/addTimeBlock")
-    public String addTimeBlock(@RequestParam("studyPlanId") Integer studyPlanId,
-                              @RequestParam("timeRange") String timeRange,
-                              @RequestParam("activity") String activity,
-                              @RequestParam("goal") String goal) throws Exception {
-        TimeBlock timeBlock = new TimeBlock();
-        timeBlock.setStudyPlanId(studyPlanId);
-        timeBlock.setTimeRange(timeRange);
-        timeBlock.setActivity(activity);
-        timeBlock.setGoal(goal);
-        timeBlockService.register(timeBlock);
-        return "redirect:/springaiTest/memo?id=" + studyPlanId;
+    @ResponseBody
+    public ResponseEntity<?> addTimeBlock(TimeBlock timeBlock) {
+        try {
+            timeBlockService.register(timeBlock);
+            return ResponseEntity.ok().body(Map.of("status", "success"));
+        } catch (TimeBlockOverlapException e) {
+            return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
+        } catch (Exception e) {
+            log.error("시간표 추가 중 오류 발생", e);
+            return ResponseEntity.internalServerError().body(Map.of("message", "알 수 없는 오류가 발생했습니다."));
+        }
     }
 
-    // TimeBlock 수정
+    // TimeBlock 수정 (AJAX 처리)
     @PostMapping("/updateTimeBlock")
-    public String updateTimeBlock(@RequestParam("id") Integer id,
-                                 @RequestParam("studyPlanId") Integer studyPlanId,
-                                 @RequestParam("timeRange") String timeRange,
-                                 @RequestParam("activity") String activity,
-                                 @RequestParam("goal") String goal) throws Exception {
-        TimeBlock timeBlock = new TimeBlock();
-        timeBlock.setId(id);
-        timeBlock.setStudyPlanId(studyPlanId);
-        timeBlock.setTimeRange(timeRange);
-        timeBlock.setActivity(activity);
-        timeBlock.setGoal(goal);
-        timeBlockService.modify(timeBlock);
-        return "redirect:/springaiTest/memo?id=" + studyPlanId;
+    @ResponseBody
+    public ResponseEntity<?> updateTimeBlock(TimeBlock timeBlock) {
+        try {
+            timeBlockService.modify(timeBlock);
+            return ResponseEntity.ok().body(Map.of("status", "success"));
+        } catch (TimeBlockOverlapException e) {
+            return ResponseEntity.badRequest().body(Map.of("message", e.getMessage()));
+        } catch (Exception e) {
+            log.error("시간표 수정 중 오류 발생", e);
+            return ResponseEntity.internalServerError().body(Map.of("message", "알 수 없는 오류가 발생했습니다."));
+        }
     }
 
     // TimeBlock 삭제
     @GetMapping("/deleteTimeBlock")
     public String deleteTimeBlock(@RequestParam("id") Integer id,
-                                 @RequestParam("studyPlanId") Integer studyPlanId) throws Exception {
+                                  @RequestParam("studyPlanId") Integer studyPlanId) throws Exception {
         timeBlockService.remove(id);
         return "redirect:/springaiTest/memo?id=" + studyPlanId;
     }
