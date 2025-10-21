@@ -4,14 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a9756088-3f1d-4001-bc34-ab4b97cece14" name="Changes" comment="1020 첫번째 CheckPoint">
+    <list default="true" id="a9756088-3f1d-4001-bc34-ab4b97cece14" name="Changes" comment="1">
+      <change afterPath="$PROJECT_DIR$/.idea/sqldialects.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules/studyai.main.iml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/java/edu/sm/app/springai/service3/PdfService.java" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/java/edu/sm/app/springai/service3/PdfService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/java/edu/sm/controller/SpringAITestController.java" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/java/edu/sm/controller/SpringAITestController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/pdf_uploads/fb2ddfe9-9500-4443-aaef-794fd8e7d978.pdf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/static/js/pdf.js" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/resources/static/js/pdf.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/application-dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/resources/application-dev.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/sql/calendar.sql" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/resources/sql/calendar.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/studyai/src/main/webapp/views/index.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/webapp/views/index.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -36,23 +36,15 @@
                 <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
                 <item name="studyai" type="f1a62948:ProjectNode" />
               </path>
-              <path>
-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
-                <item name="studyai" type="f1a62948:ProjectNode" />
-                <item name="Tasks" type="e4a08cd1:TasksNode" />
-              </path>
-              <path>
-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
-                <item name="studyai" type="f1a62948:ProjectNode" />
-                <item name="Tasks" type="e4a08cd1:TasksNode" />
-                <item name="application" type="c8890929:TasksNode$1" />
-              </path>
             </expand>
             <select />
           </tree_state>
         </projects_view>
       </state>
     </system>
+  </component>
+  <component name="Git.Merge.Settings">
+    <option name="BRANCH" value="origin/dev" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -86,8 +78,10 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "minwoo",
+    "git-widget-placeholder": "jsh",
     "junie.onboarding.icon.badge.shown": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "settings.editor.selected.configurable": "preferences.pluginManager",
