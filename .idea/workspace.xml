@@ -4,14 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a9756088-3f1d-4001-bc34-ab4b97cece14" name="Changes" comment="1">
-      <change afterPath="$PROJECT_DIR$/.idea/sqldialects.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules/studyai.main.iml" beforeDir="false" />
+    <list default="true" id="a9756088-3f1d-4001-bc34-ab4b97cece14" name="Changes" comment="home 옆에 바로가기 창들 수정">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/application-dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/resources/application-dev.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/resources/sql/calendar.sql" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/resources/sql/calendar.sql" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/studyai/src/main/webapp/views/index.jsp" beforeDir="false" afterPath="$PROJECT_DIR$/studyai/src/main/webapp/views/index.jsp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -156,7 +150,15 @@
       <option name="project" value="LOCAL" />
       <updated>1760942439453</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="home 옆에 바로가기 창들 수정">
+      <option name="closed" value="true" />
+      <created>1761009949569</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1761009949569</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -165,6 +167,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="1020" />
     <MESSAGE value="1020 첫번째 CheckPoint" />
-    <option name="LAST_COMMIT_MESSAGE" value="1020 첫번째 CheckPoint" />
+    <MESSAGE value="home 옆에 바로가기 창들 수정" />
+    <option name="LAST_COMMIT_MESSAGE" value="home 옆에 바로가기 창들 수정" />
   </component>
 </project>
