@@ -11,9 +11,6 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="ExternalProjectsData">
-    <projectState path="$PROJECT_DIR$/admin">
-      <ProjectState />
-    </projectState>
     <projectState path="$PROJECT_DIR$/studyai">
       <ProjectState />
     </projectState>
@@ -22,9 +19,6 @@
     <system id="GRADLE">
       <state>
         <task path="$PROJECT_DIR$/studyai">
-          <activation />
-        </task>
-        <task path="$PROJECT_DIR$/admin">
           <activation />
         </task>
         <projects_view>
@@ -40,13 +34,6 @@
         </projects_view>
       </state>
     </system>
-  </component>
-  <component name="FileTemplateManagerImpl">
-    <option name="RECENT_TEMPLATES">
-      <list>
-        <option value="Jsp File" />
-      </list>
-    </option>
   </component>
   <component name="Git.Merge.Settings">
     <option name="BRANCH" value="origin/dev" />
@@ -71,9 +58,6 @@
   &quot;associatedIndex&quot;: 0
 }</component>
   <component name="ProjectId" id="34J5rvs19MGv9njiTwTKA8PNTnz" />
-  <component name="ProjectLevelVcsManager">
-    <ConfirmationsSetting value="1" id="Add" />
-  </component>
   <component name="ProjectViewState">
     <option name="showLibraryContents" value="true" />
   </component>
@@ -81,15 +65,13 @@
   "keyToString": {
     "Gradle.Build studyai.executor": "Run",
     "Gradle.Download Sources.executor": "Run",
-    "Gradle.admin [bootRun].executor": "Run",
     "Gradle.studyai [bootRun].executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "dev",
+    "git-widget-placeholder": "jsh",
     "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "C:/AIProject/AIProject/admin",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
@@ -101,43 +83,10 @@
   "keyToStringList": {
     "DatabaseDriversLRU": [
       "postgresql"
-    ],
-    "GitStage.ChangesTree.GroupingKeys": [
-      "directory",
-      "module",
-      "repository"
     ]
   }
 }]]></component>
-  <component name="RecentsManager">
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\AIProject\AIProject\admin" />
-      <recent name="C:\AIProject\AIProject\admin\src\main\resources" />
-    </key>
-  </component>
-  <component name="RunManager" selected="Gradle.admin [bootRun]">
-    <configuration name="admin [bootRun]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$/admin" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value="bootRun" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>false</RunAsTest>
-      <method v="2" />
-    </configuration>
+  <component name="RunManager" selected="Gradle.studyai [bootRun]">
     <configuration name="studyai [bootRun]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -160,13 +109,6 @@
       <RunAsTest>false</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="AdminApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
-      <module name="admin.main" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="edu.sm.AdminApplication" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="AiApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
       <module name="studyai.main" />
@@ -177,7 +119,6 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Gradle.admin [bootRun]" />
         <item itemvalue="Gradle.studyai [bootRun]" />
       </list>
     </recent_temporary>
@@ -198,9 +139,6 @@
       <option name="presentableId" value="Default" />
       <updated>1760919037018</updated>
       <workItem from="1760919038205" duration="114000" />
-      <workItem from="1761045051811" duration="3000" />
-      <workItem from="1761093590971" duration="16000" />
-      <workItem from="1761105469273" duration="6477000" />
     </task>
     <task id="LOCAL-00001" summary="1020 첫번째 CheckPoint">
       <option name="closed" value="true" />
@@ -226,23 +164,15 @@
       <option name="project" value="LOCAL" />
       <updated>1761026418771</updated>
     </task>
-    <task id="LOCAL-00004" summary="feat: 병합">
+    <task id="LOCAL-00004" summary="11">
       <option name="closed" value="true" />
-      <created>1761026662012</created>
+      <created>1761026432299</created>
       <option name="number" value="00004" />
       <option name="presentableId" value="LOCAL-00004" />
       <option name="project" value="LOCAL" />
-      <updated>1761026662012</updated>
+      <updated>1761026432299</updated>
     </task>
-    <task id="LOCAL-00005" summary="feat: 병합">
-      <option name="closed" value="true" />
-      <created>1761026738966</created>
-      <option name="number" value="00005" />
-      <option name="presentableId" value="LOCAL-00005" />
-      <option name="project" value="LOCAL" />
-      <updated>1761026738966</updated>
-    </task>
-    <option name="localTasksCounter" value="6" />
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -253,11 +183,6 @@
     <MESSAGE value="1020 첫번째 CheckPoint" />
     <MESSAGE value="home 옆에 바로가기 창들 수정" />
     <MESSAGE value="11" />
-    <MESSAGE value="feat: 병합" />
-    <option name="LAST_COMMIT_MESSAGE" value="feat: 병합" />
-  </component>
-  <component name="XSLT-Support.FileAssociations.UIState">
-    <expand />
-    <select />
+    <option name="LAST_COMMIT_MESSAGE" value="11" />
   </component>
 </project>
