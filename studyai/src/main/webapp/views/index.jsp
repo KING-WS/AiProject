@@ -112,6 +112,9 @@
             <li class="nav-item">
                 <a class="nav-link" href="<c:url value="/springaiTest"/>">SpringAiTest</a>
             </li>
+            <li class="nav-item">
+                <a class="nav-link" href="<c:url value="/springaiTest2"/>">SpringAiTest2</a>
+            </li>
         </ul>
     </div>
 </nav>
