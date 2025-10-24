@@ -1,0 +1,91 @@
+package edu.sm.controller;
+
+import edu.sm.app.dto.Users;
+import edu.sm.app.service.UsersService;
+import jakarta.servlet.http.HttpSession;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.List;
+
+@Controller
+@Slf4j
+@RequiredArgsConstructor
+public class LoginController {
+
+    final UsersService usersService;
+
+
+    @RequestMapping("/logout")
+    public String logout(HttpSession session) {
+        if(session != null){
+            session.invalidate();
+        }
+        return "index";
+    }
+
+
+    @RequestMapping("/loginimpl")
+    // ?id=aaaaa&pwd=xxxxx
+    public String loginimpl(Model model,
+                            @RequestParam("id")  String id,
+                            @RequestParam("pwd") String pwd,
+                            HttpSession session) throws Exception {
+        log.info("ID:{}, PWD:{}", id, pwd);
+
+        Users dbUsers = null;
+        dbUsers = usersService.get(id);
+        String next = "index";
+        if(dbUsers == null){
+            model.addAttribute("loginstate","fail");
+            model.addAttribute("center","login");
+        }else{
+            if(dbUsers.getUserPwd().equals(pwd)){
+                session.setAttribute("loginusers",dbUsers);
+                next = "redirect:/";
+            }else{
+                model.addAttribute("loginstate","fail");
+                model.addAttribute("center","login");
+            }
+        }
+        return next;
+    }
+    @RequestMapping("/register")
+    public String register(Model model) {
+        model.addAttribute("center","register");
+        return "index";
+    }
+
+    @RequestMapping("/mainregisterimpl")
+    public String mainregisterimpl(Model model,Users users, HttpSession session) throws Exception {
+        log.info("{},{},{}", users.getUserPwd(), users.getUserName(), users.getUserId());
+        // id, pwd, name 입력 받는다.
+        // Database에 입력 한다.
+        try{
+            usersService.register(users);
+            session.setAttribute("loginusers",users);
+        }catch(Exception e){
+            return "redirect:/register";
+        }
+
+        // 메인 페이지로 이동 한다.
+        return "redirect:/";
+    }
+
+    @RequestMapping("/registertestimpl")
+    // ?id=aaaaa&pwd=xxxxx
+    public String registertestimpl(Model model,
+                                   @RequestParam("hobby") List<String> hobbys,
+                                   @RequestParam("gender") String gender,
+                                   @RequestParam("car") String car,
+                                   @RequestParam("range") int range,
+                                   @RequestParam("date") String date) {
+        log.info("Hobby:{}, Gender:{}, Car:{}, Range:{}, Date:{}", hobbys, gender, car, range, date);
+        model.addAttribute("center","login");
+        return "index";
+    }
+}

@@ -19,12 +19,12 @@ public class MainController {
         model.addAttribute("center","login");
         return "index";
     }
-
-    @RequestMapping("/register")
-    public String register(Model model) {
-        model.addAttribute("center","register");
-        return "index";
-    }
+//
+//    @RequestMapping("/register")
+//    public String register(Model model) {
+//        model.addAttribute("center","register");
+//        return "index";
+//    }
 
 
 }

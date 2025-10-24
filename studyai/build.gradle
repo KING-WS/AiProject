@@ -31,43 +31,61 @@ ext {
 }
 
 dependencies {
-    implementation 'org.springframework.boot:spring-boot-starter-web'
-    compileOnly 'org.projectlombok:lombok'
-    developmentOnly 'org.springframework.boot:spring-boot-devtools'
-    annotationProcessor 'org.projectlombok:lombok'
-    providedRuntime 'org.springframework.boot:spring-boot-starter-tomcat'
+    dependencies {
+        // Spring Boot Core
+        implementation 'org.springframework.boot:spring-boot-starter-web'
+        implementation 'org.springframework.boot:spring-boot-starter-security'
+        implementation 'org.springframework.boot:spring-boot-starter-websocket'
+        implementation 'org.springframework.boot:spring-boot-starter-webflux' // Spring AI에 필요
+        providedRuntime 'org.springframework.boot:spring-boot-starter-tomcat'
 
-    //SpringAI Lib
-    //spring과 관련된 라이브러리
-    implementation 'org.springframework.boot:spring-boot-starter-webflux' //하나의 스트림(파이프를꽃는거)으로 전송하는방식중 끊어내는 방식
-    implementation 'org.springframework.ai:spring-ai-starter-model-openai'
-    implementation 'org.springframework.ai:spring-ai-starter-vector-store-pgvector'
-    implementation 'org.springframework.ai:spring-ai-pdf-document-reader'
-    implementation 'org.springframework.ai:spring-ai-tika-document-reader'
-    implementation 'org.springframework.ai:spring-ai-jsoup-document-reader'
-    implementation 'org.springframework.ai:spring-ai-advisors-vector-store'
-    implementation 'org.springframework.ai:spring-ai-rag'
+        // Lombok & DevTools
+        compileOnly 'org.projectlombok:lombok'
+        developmentOnly 'org.springframework.boot:spring-boot-devtools'
+        annotationProcessor 'org.projectlombok:lombok'
 
-    //tomcat
-    implementation 'org.apache.tomcat.embed:tomcat-embed-jasper'
-    implementation 'jakarta.servlet:jakarta.servlet-api'
-    implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api'
-    implementation 'org.glassfish.web:jakarta.servlet.jsp.jstl'
+        // Spring AI
+        implementation 'org.springframework.ai:spring-ai-starter-model-openai'
+        implementation 'org.springframework.ai:spring-ai-starter-vector-store-pgvector'
+        implementation 'org.springframework.ai:spring-ai-pdf-document-reader'
+        implementation 'org.springframework.ai:spring-ai-tika-document-reader'
+        implementation 'org.springframework.ai:spring-ai-jsoup-document-reader'
+        implementation 'org.springframework.ai:spring-ai-advisors-vector-store'
+        implementation 'org.springframework.ai:spring-ai-rag'
 
-    // Properties Encryption
-    implementation 'com.github.ulisesbocchio:jasypt-spring-boot-starter:3.0.3'
+        // Database & MyBatis
+        implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.3'
+        runtimeOnly 'com.mysql:mysql-connector-j'
+        runtimeOnly 'org.postgresql:postgresql'
+        implementation 'org.bgee.log4jdbc-log4j2:log4jdbc-log4j2-jdbc4.1:1.16' // Logback
+        implementation 'com.github.pagehelper:pagehelper-spring-boot-starter:1.4.6' // Paging
 
-    testImplementation 'org.projectlombok:lombok'
-    testAnnotationProcessor 'org.projectlombok:lombok' //테스트 환경에서도 lombk을 사용할 수 있게 함
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    testImplementation 'io.projectreactor:reactor-test'
+        // JSP & JSTL (Tomcat)
+        implementation 'org.apache.tomcat.embed:tomcat-embed-jasper'
+        implementation 'jakarta.servlet:jakarta.servlet-api'
+        implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api'
+        implementation 'org.glassfish.web:jakarta.servlet.jsp.jstl'
 
+        // WebSocket Client (Webjars)
+        implementation 'org.webjars:webjars-locator-core'
+        implementation 'org.webjars:sockjs-client:1.0.2'
+        implementation 'org.webjars:stomp-websocket:2.3.3'
+        implementation 'org.webjars:bootstrap:3.3.7'
 
-    // Mybatis & MySQL Driver
-    implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.3'
-    runtimeOnly 'com.mysql:mysql-connector-j'
-    runtimeOnly 'org.postgresql:postgresql'
+        // Utilities
+        implementation 'com.googlecode.json-simple:json-simple:1.1.1' // JSON
+        implementation 'com.github.ulisesbocchio:jasypt-spring-boot-starter:3.0.3' // Properties Encryption
+        implementation 'com.opencsv:opencsv:5.5.2' // openCsv
+
+        // Test
+        testImplementation 'org.springframework.boot:spring-boot-starter-test'
+        testImplementation 'org.springframework.security:spring-security-test'
+        testImplementation 'io.projectreactor:reactor-test' // For WebFlux/Spring AI testing
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+        testImplementation 'org.projectlombok:lombok'
+        testAnnotationProcessor 'org.projectlombok:lombok'
+    }
+
 
 }
 

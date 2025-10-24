@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org/DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.sm.app.repository.UsersRepository">
+
+    <select id="select" parameterType="String" resultType="Users">
+        SELECT *
+        FROM "users"
+        WHERE user_id = #{userId}
+    </select>
+    <select id="selectAll" resultType="Users">
+        SELECT *
+        FROM "users"
+    </select>
+    <insert id="insert" parameterType="Users">
+        INSERT INTO "users"
+        VALUES (#{userId}, #{userPwd}, #{userName}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+    </insert>
+    <update id="update" parameterType="Users">
+        UPDATE "users" SET
+        <if test="userPwd != null and !userPwd.equals('')">
+            user_pwd=#{userPwd},
+        </if>
+        user_name=#{userName}, user_update=CURRENT_TIMESTAMP WHERE user_id=#{userId}
+    </update>
+    <delete id="delete" parameterType="String">
+        DELETE
+        FROM "users"
+        WHERE user_id = #{userId}
+    </delete>
+
+</mapper>
